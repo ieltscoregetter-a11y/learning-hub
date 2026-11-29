@@ -4,152 +4,211 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BOS | Secondary Staff Portal</title>
+
   <style>
     :root {
       --navy: #002147;
-      --gold: #dbb672;
-      --ink: #21364c;
-      --muted: #52667a;
-      --border: #d5e0e9;
-      font: 16px/1.55 system-ui, sans-serif;
+      --gold: #e0bb76;
+      --ink: #20364d;
+      --muted: #52657a;
+      --line: #d8e1eb;
+      font: 16px/1.55 Inter, system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: #f3f6fa; }
     [hidden] { display: none !important; }
-    a { color: #17466f; }
-    a:focus-visible, input:focus-visible {
-      outline: 3px solid #9e681e;
-      outline-offset: 3px;
-    }
-    .shell { width: min(1150px, calc(100% - 36px)); margin-inline: auto; }
 
-    header { background: white; border-bottom: 1px solid var(--border); }
-    .bar {
+    body {
+      margin: 0;
+      background: #f1f4f9;
+      color: var(--ink);
+    }
+
+    a { color: #154c78; }
+    a:focus-visible, input:focus-visible {
+      outline: 3px solid #a26a21;
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 36px));
+      margin-inline: auto;
+    }
+
+    .top {
+      border-bottom: 1px solid var(--line);
+      background: white;
+    }
+
+    .top-inner, .brand, nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
-      padding: 14px 0;
     }
+
+    .top-inner { justify-content: space-between; padding: 14px 0; }
+
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
       color: var(--navy);
       text-decoration: none;
     }
-    .brand img { width: 46px; height: 54px; object-fit: contain; }
+
+    .brand img { width: 48px; height: 55px; object-fit: contain; }
     .brand strong, .brand span { display: block; }
-    .brand span { font-size: .875rem; color: var(--muted); }
-    nav { display: flex; flex-wrap: wrap; gap: 16px; }
-    nav a { font-weight: 650; }
+    .brand span { color: var(--muted); font-size: .875rem; }
+
+    nav a {
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a:hover { background: #edf2f8; }
 
     .hero {
-      margin: 26px 0;
-      padding: clamp(24px, 5vw, 62px);
-      color: white;
-      background: radial-gradient(ellipse at top right, #29647b, transparent 52%),
-                  linear-gradient(120deg, #002147, #113d60);
-      border-radius: 18px;
+      margin: 24px 0;
+      padding: clamp(25px, 6vw, 64px);
+      border-radius: 19px;
+      background:
+        radial-gradient(ellipse at top right, #71518c 0%, transparent 55%),
+        linear-gradient(118deg, #002147 30%, #362551);
       border-bottom: 4px solid var(--gold);
+      color: white;
     }
-    .motto { color: #ffdf9d; font-style: italic; margin: 0; }
-    h1 { margin: 8px 0; font: bold clamp(2rem, 5vw, 3.8rem)/1.1 Georgia, serif; }
-    .hero p:last-child { color: #e5edf8; max-width: 620px; margin-bottom: 0; }
 
-    .search-label { display: block; font-weight: 700; margin-bottom: 6px; }
-    input {
-      width: min(100%, 640px);
-      padding: 12px 14px;
-      border: 1px solid #9cafc2;
-      border-radius: 9px;
+    .motto {
+      margin: 0;
+      color: #ffdfa1;
+      font-family: Georgia, serif;
+      font-style: italic;
+    }
+
+    h1 {
+      margin: 10px 0;
+      font: bold clamp(2.3rem, 6vw, 4rem)/1.08 Georgia, serif;
+    }
+
+    .hero p:last-child { margin-bottom: 0; color: #f1eaf8; }
+
+    .search-panel {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+    }
+
+    .search-panel label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    #search {
+      width: 100%;
+      max-width: 660px;
+      padding: 11px 13px;
+      border: 1px solid #98aabd;
+      border-radius: 8px;
+      color: var(--ink);
+      background: white;
       font: inherit;
     }
-    .group { margin: 32px 0; }
-    .group h2 { margin-bottom: 12px; color: var(--navy); }
+
+    #search-status { margin: 7px 0 0; color: var(--muted); }
+    #search-status:empty { display: none; }
+
+    .group { margin: 30px 0; }
+
+    .group h2 {
+      margin: 0 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid #ad7c35;
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+      gap: 13px;
     }
+
     .card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 112px;
-      padding: 17px;
-      background: white;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent, #537393);
-      border-radius: 10px;
+      gap: 10px;
+      min-height: 106px;
+      padding: 15px 17px;
+      border-radius: 11px;
+      border-top: 3px solid var(--gold);
+      background: linear-gradient(125deg, var(--dark), var(--accent));
+      box-shadow: 0 4px 10px #00214718;
+      color: white;
       text-decoration: none;
-      color: var(--navy);
     }
-    .card:hover { border-color: var(--accent, #537393); background: #fafdff; }
-    .card strong { font-size: 1.08rem; }
-    .card span { color: var(--muted); font-size: .875rem; }
+
+    .card strong { font-size: 1.06rem; line-height: 1.35; }
+    .card span { color: #f3e7f5; font-size: .875rem; }
+    .card:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 
     #section-view { margin: 26px 0; }
-    .documents {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: clamp(18px, 4vw, 34px);
-      margin-top: 14px;
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 12px;
+      font-weight: 700;
     }
-    .documents h2 { color: var(--navy); margin-top: 0; }
-    .documents ul { list-style: none; padding: 0; margin: 0; }
+
+    .documents {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+    }
+
+    .documents h1 {
+      margin: 0;
+      padding: 22px;
+      border-bottom: 3px solid var(--gold);
+      background: linear-gradient(125deg, var(--dark), var(--accent));
+      color: white;
+      font-size: clamp(1.6rem, 4vw, 2.45rem);
+    }
+
+    .documents ul { margin: 0; padding: 0 22px; list-style: none; }
+
     .document-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px 20px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
+      gap: 8px 16px;
+      padding: 15px 0;
     }
-    .document-row span { color: var(--muted); font-size: .875rem; }
-    footer { padding: 14px 0 24px; color: var(--muted); }
-  </style>/* BOS Staff Portal card colours */
-.card {
-  background: linear-gradient(125deg, #002147, #30204e);
-  color: #ffffff;
-  border: 1px solid #30204e;
-  border-left: 5px solid #dbb672;
-  box-shadow: 0 5px 14px #0021471a;
-}
 
-.card strong {
-  color: #ffffff;
-}
+    .document-row + .document-row { border-top: 1px solid var(--line); }
 
-.card span {
-  color: #e8e1f2;
-}
+    .document-row a { font-weight: 700; }
 
-.card:hover {
-  background: linear-gradient(125deg, #123656, #492f68);
-  border-color: #dbb672;
-}
+    .pending {
+      color: #4d3e63;
+      background: #f1eaf8;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: .875rem;
+    }
 
-.group h2 {
-  padding-bottom: 9px;
-  border-bottom: 2px solid #dbb672;
-}
-
-.documents h2 {
-  padding: 14px 18px;
-  border-left: 5px solid #dbb672;
-  border-radius: 8px;
-  background: linear-gradient(125deg, #002147, #30204e);
-  color: #ffffff;
-}
+    footer { padding: 12px 0 28px; color: var(--muted); font-size: .9rem; }
+  </style>
 </head>
+
 <body>
-  <header>
-    <div class="shell bar">
+  <header class="top">
+    <div class="shell top-inner">
       <a class="brand" href="#home">
         <img src="./Baku-oxford-school-Logo.png" alt="">
         <div>
@@ -157,8 +216,10 @@
           <span>Secondary Staff Portal</span>
         </div>
       </a>
-      <nav aria-label="Staff tools">
+
+      <nav aria-label="Staff portal navigation">
         <a href="#home">Home</a>
+        <a href="./index.html">Learning Hub</a>
         <a href="./pd.html">PD Modules</a>
         <a href="https://ieltscoregetter-a11y.github.io/hallway-pass/">Hallway Pass</a>
       </nav>
@@ -170,19 +231,22 @@
       <div class="hero">
         <p class="motto">Cogito, ergo sum</p>
         <h1>Secondary Staff Portal</h1>
-        <p>Find school documents, teaching resources and everyday staff tools in one place.</p>
+        <p>Find school documents, teaching resources and everyday staff tools.</p>
       </div>
 
-      <label class="search-label" for="search">Find a section or document</label>
-      <input id="search" type="search" placeholder="e.g. handbook, exams or duty schedule">
-      <p id="search-status" role="status"></p>
+      <div class="search-panel">
+        <label for="search">Find a section or document</label>
+        <input id="search" type="search" placeholder="e.g. handbook, exams or duty schedule">
+        <p id="search-status" role="status"></p>
+      </div>
+
       <div id="groups"></div>
     </section>
 
     <section id="section-view" hidden>
-      <a href="#home">← All sections</a>
-      <div class="documents">
-        <h2 id="section-title" tabindex="-1"></h2>
+      <a class="back-link" href="#home">All sections</a>
+      <div class="documents" id="documents">
+        <h1 id="section-title" tabindex="-1"></h1>
         <ul id="document-list"></ul>
       </div>
     </section>
@@ -191,11 +255,12 @@
   </main>
 
   <script>
-    // Each document uses [title, link]. Leave the link blank until it is ready.
+    // Add each document URL inside the empty quotes next to its title.
     const groups = [
       {
         title: "School Essentials",
-        colour: "#9b702b",
+        dark: "#002147",
+        accent: "#26547d",
         sections: [
           ["staff-expectations", "Secondary Staff Expectations", [
             ["Daily Staff Routines", ""], ["Secondary Staff Expectations Guide", ""]
@@ -216,7 +281,8 @@
       },
       {
         title: "Teaching, Curriculum & Exams",
-        colour: "#315b8a",
+        dark: "#342153",
+        accent: "#634784",
         sections: [
           ["igcse", "Cambridge IGCSE", [
             ["IGCSE Programme Overview", ""], ["Subject Resources", ""]
@@ -243,7 +309,8 @@
       },
       {
         title: "Student Support & Daily Operations",
-        colour: "#23736f",
+        dark: "#542239",
+        accent: "#804054",
         sections: [
           ["behaviour-support", "Positive Behaviour Support", [
             ["Behaviour Expectations", ""], ["Classroom Response Guide", ""]
@@ -277,7 +344,8 @@
       },
       {
         title: "Platforms & Professional Learning",
-        colour: "#624984",
+        dark: "#123c4a",
+        accent: "#23646e",
         sections: [
           ["platforms", "Platforms & Links", [
             ["BOS Learning Hub", "./index.html"], ["School Platform Links", ""]
@@ -298,86 +366,98 @@
       }
     ];
 
-    const search = document.getElementById("search");
-    const groupsContainer = document.getElementById("groups");
-    const homeView = document.getElementById("home-view");
-    const sectionView = document.getElementById("section-view");
-    const sectionTitle = document.getElementById("section-title");
-    const documentList = document.getElementById("document-list");
-    const allSections = groups.flatMap(group => group.sections);
+    const byId = id => document.getElementById(id);
+    const search = byId("search");
+    const groupsContainer = byId("groups");
+    const homeView = byId("home-view");
+    const sectionView = byId("section-view");
+    const sectionTitle = byId("section-title");
+    const documentList = byId("document-list");
+
+    function applyColours(element, group) {
+      element.style.setProperty("--dark", group.dark);
+      element.style.setProperty("--accent", group.accent);
+    }
 
     function renderHome() {
       const query = search.value.trim().toLowerCase();
-      let count = 0;
+      let matches = 0;
       groupsContainer.replaceChildren();
 
       for (const group of groups) {
-        const matches = group.sections.filter(([, title, documents]) =>
+        const sections = group.sections.filter(([, title, documents]) =>
           [group.title, title, ...documents.map(([name]) => name)]
             .some(text => text.toLowerCase().includes(query))
         );
-        if (!matches.length) continue;
 
-        count += matches.length;
-        const section = document.createElement("section");
-        section.className = "group";
+        if (!sections.length) continue;
+        matches += sections.length;
+
+        const container = document.createElement("section");
+        container.className = "group";
         const heading = document.createElement("h2");
         heading.textContent = group.title;
         const grid = document.createElement("div");
         grid.className = "grid";
 
-        for (const [id, title, documents] of matches) {
+        for (const [id, title, documents] of sections) {
           const card = document.createElement("a");
           card.className = "card";
           card.href = "#" + id;
-          card.style.setProperty("--accent", group.colour);
+          applyColours(card, group);
 
           const label = document.createElement("strong");
           label.textContent = title;
+
           const detail = document.createElement("span");
-          const ready = documents.filter(([, link]) => link).length;
-          detail.textContent = ready
-            ? ready + " available · " + documents.length + " listed"
+          const available = documents.filter(([, url]) => url).length;
+          detail.textContent = available
+            ? available + (available === 1 ? " resource available" : " resources available")
             : documents.length + " resources planned";
 
           card.append(label, detail);
           grid.append(card);
         }
 
-        section.append(heading, grid);
-        groupsContainer.append(section);
+        container.append(heading, grid);
+        groupsContainer.append(container);
       }
 
-      document.getElementById("search-status").textContent =
-        count === 0 ? "No matching sections or documents." :
-        query ? count + (count === 1 ? " section found." : " sections found.") : "";
+      byId("search-status").textContent = matches === 0
+        ? "No matching sections or documents."
+        : query ? matches + (matches === 1 ? " section found." : " sections found.") : "";
     }
 
     function showPage() {
-      const section = allSections.find(([id]) => "#" + id === location.hash);
+      const id = location.hash.slice(1);
+      const group = groups.find(item => item.sections.some(([key]) => key === id));
+      const section = group?.sections.find(([key]) => key === id);
+
       homeView.hidden = Boolean(section);
       sectionView.hidden = !section;
       if (!section) return;
 
       const [, title, documents] = section;
       sectionTitle.textContent = title;
+      applyColours(byId("documents"), group);
       documentList.replaceChildren();
 
-      for (const [name, link] of documents) {
+      for (const [name, url] of documents) {
         const row = document.createElement("li");
         row.className = "document-row";
 
-        if (link) {
-          const anchor = document.createElement("a");
-          anchor.href = link;
-          anchor.textContent = name;
-          row.append(anchor);
+        if (url) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.textContent = name;
+          row.append(link);
         } else {
           const label = document.createElement("strong");
           label.textContent = name;
-          const status = document.createElement("span");
-          status.textContent = "To be added";
-          row.append(label, status);
+          const pending = document.createElement("span");
+          pending.className = "pending";
+          pending.textContent = "To be added";
+          row.append(label, pending);
         }
 
         documentList.append(row);
