@@ -736,6 +736,20 @@ window.addEventListener("pageshow", updateProgress);
     --bos-light: #20666b;
     --bos-deep: #103b49;
   }
+      .bos-home-card[data-palette="programmes"] {
+    --bos-light: #345a99;
+    --bos-deep: #182e58;
+  }
+
+  .bos-home-card[data-palette="team"] {
+    --bos-light: #326b54;
+    --bos-deep: #193f30;
+  }
+
+  .bos-home-card[data-palette="work"] {
+    --bos-light: #8a492d;
+    --bos-deep: #542b22;
+  }
 
   .bos-home-card :is(h2, h3, h4, p) {
     color: #fff;
@@ -768,7 +782,10 @@ window.addEventListener("pageshow", updateProgress);
     const cards = [
       ["Staff Orientation", "Explore Orientation", "Staff Induction", "orientation"],
       ["Professional Development", "View PD Modules", "Continuous Learning", "development"],
-      ["Teaching & Learning", "Explore Teaching", "Pedagogy & Practice", "teaching"]
+            ["Teaching & Learning", "Explore Teaching", "Pedagogy & Practice", "teaching"],
+      ["Programmes & Curriculum", "Explore Programmes", "Academic Programmes", "programmes"],
+      ["Meet the BOS Team", "Meet the Team", "People & Community", "team"],
+      ["Work Matters", "Explore Staff Essentials", "Staff Essentials", "work"]
     ];
 
     const headings = [...document.querySelectorAll("main h2, main h3, main h4")];
