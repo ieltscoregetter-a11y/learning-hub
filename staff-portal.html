@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOS | Secondary Staff Portal</title>
+  <style>
+    :root {
+      --navy: #002147;
+      --gold: #dbb672;
+      --ink: #21364c;
+      --muted: #52667a;
+      --border: #d5e0e9;
+      font: 16px/1.55 system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f3f6fa; }
+    [hidden] { display: none !important; }
+    a { color: #17466f; }
+    a:focus-visible, input:focus-visible {
+      outline: 3px solid #9e681e;
+      outline-offset: 3px;
+    }
+    .shell { width: min(1150px, calc(100% - 36px)); margin-inline: auto; }
+
+    header { background: white; border-bottom: 1px solid var(--border); }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .brand img { width: 46px; height: 54px; object-fit: contain; }
+    .brand strong, .brand span { display: block; }
+    .brand span { font-size: .875rem; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 16px; }
+    nav a { font-weight: 650; }
+
+    .hero {
+      margin: 26px 0;
+      padding: clamp(24px, 5vw, 62px);
+      color: white;
+      background: radial-gradient(ellipse at top right, #29647b, transparent 52%),
+                  linear-gradient(120deg, #002147, #113d60);
+      border-radius: 18px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .motto { color: #ffdf9d; font-style: italic; margin: 0; }
+    h1 { margin: 8px 0; font: bold clamp(2rem, 5vw, 3.8rem)/1.1 Georgia, serif; }
+    .hero p:last-child { color: #e5edf8; max-width: 620px; margin-bottom: 0; }
+
+    .search-label { display: block; font-weight: 700; margin-bottom: 6px; }
+    input {
+      width: min(100%, 640px);
+      padding: 12px 14px;
+      border: 1px solid #9cafc2;
+      border-radius: 9px;
+      font: inherit;
+    }
+    .group { margin: 32px 0; }
+    .group h2 { margin-bottom: 12px; color: var(--navy); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+      gap: 12px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+      padding: 17px;
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent, #537393);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .card:hover { border-color: var(--accent, #537393); background: #fafdff; }
+    .card strong { font-size: 1.08rem; }
+    .card span { color: var(--muted); font-size: .875rem; }
+
+    #section-view { margin: 26px 0; }
+    .documents {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(18px, 4vw, 34px);
+      margin-top: 14px;
+    }
+    .documents h2 { color: var(--navy); margin-top: 0; }
+    .documents ul { list-style: none; padding: 0; margin: 0; }
+    .document-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+    .document-row span { color: var(--muted); font-size: .875rem; }
+    footer { padding: 14px 0 24px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="#home">
+        <img src="./Baku-oxford-school-Logo.png" alt="">
+        <div>
+          <strong>Baku Oxford School</strong>
+          <span>Secondary Staff Portal</span>
+        </div>
+      </a>
+      <nav aria-label="Staff tools">
+        <a href="#home">Home</a>
+        <a href="./pd.html">PD Modules</a>
+        <a href="https://ieltscoregetter-a11y.github.io/hallway-pass/">Hallway Pass</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="home-view">
+      <div class="hero">
+        <p class="motto">Cogito, ergo sum</p>
+        <h1>Secondary Staff Portal</h1>
+        <p>Find school documents, teaching resources and everyday staff tools in one place.</p>
+      </div>
+
+      <label class="search-label" for="search">Find a section or document</label>
+      <input id="search" type="search" placeholder="e.g. handbook, exams or duty schedule">
+      <p id="search-status" role="status"></p>
+      <div id="groups"></div>
+    </section>
+
+    <section id="section-view" hidden>
+      <a href="#home">← All sections</a>
+      <div class="documents">
+        <h2 id="section-title" tabindex="-1"></h2>
+        <ul id="document-list"></ul>
+      </div>
+    </section>
+
+    <footer>Baku Oxford School · Secondary Staff Resources</footer>
+  </main>
+
+  <script>
+    // Each document uses [title, link]. Leave the link blank until it is ready.
+    const groups = [
+      {
+        title: "School Essentials",
+        colour: "#9b702b",
+        sections: [
+          ["staff-expectations", "Secondary Staff Expectations", [
+            ["Daily Staff Routines", ""], ["Secondary Staff Expectations Guide", ""]
+          ]],
+          ["academic-calendar", "Secondary Academic Calendar", [
+            ["Secondary Academic Calendar", ""], ["Key Dates and Deadlines", ""]
+          ]],
+          ["secondary-handbook", "Secondary Handbook", [
+            ["Secondary Handbook", ""], ["School Procedures at a Glance", ""]
+          ]],
+          ["school-calendar", "BOS School Calendar", [
+            ["Whole-School Calendar", ""], ["Term Dates", ""]
+          ]],
+          ["staff-handbook", "Staff & Faculty Handbook", [
+            ["Staff and Faculty Handbook", ""], ["Leave and Absence Procedures", ""]
+          ]]
+        ]
+      },
+      {
+        title: "Teaching, Curriculum & Exams",
+        colour: "#315b8a",
+        sections: [
+          ["igcse", "Cambridge IGCSE", [
+            ["IGCSE Programme Overview", ""], ["Subject Resources", ""]
+          ]],
+          ["alevel", "Cambridge International AS & A Level", [
+            ["AS and A Level Programme Overview", ""], ["Subject Resources", ""]
+          ]],
+          ["semester-exams", "Semester Exams", [
+            ["Exam Timetable", ""], ["Invigilation Guide", ""]
+          ]],
+          ["benchmark-assessments", "Benchmark Assessments", [
+            ["Assessment Schedule", ""], ["Administration Instructions", ""]
+          ]],
+          ["homeroom", "Homeroom", [
+            ["Homeroom Guide", ""], ["Attendance Procedures", ""]
+          ]],
+          ["distance-learning", "Distance Learning", [
+            ["Distance Learning Guide", ""], ["Online Lesson Checklist", ""]
+          ]],
+          ["department-leads", "Heads of Department", [
+            ["Department Planning Templates", ""], ["Meeting Agenda Template", ""]
+          ]]
+        ]
+      },
+      {
+        title: "Student Support & Daily Operations",
+        colour: "#23736f",
+        sections: [
+          ["behaviour-support", "Positive Behaviour Support", [
+            ["Behaviour Expectations", ""], ["Classroom Response Guide", ""]
+          ]],
+          ["health-support", "Student Health Support", [
+            ["Health Support Procedures", ""], ["Staff-Only Health Resources", ""]
+          ]],
+          ["behaviour-reporting", "Behaviour Reporting", [
+            ["Reporting Guide", ""], ["Staff Reporting Form", ""]
+          ]],
+          ["house-system", "House System", [
+            ["House System Overview", ""], ["Staff-Only House Allocations", ""]
+          ]],
+          ["hallway-pass", "Hallway Pass", [
+            ["Open BOS Hallway Pass Demo", "https://ieltscoregetter-a11y.github.io/hallway-pass/"],
+            ["Hallway Pass Staff Guide", ""]
+          ]],
+          ["hallway-duty", "Hallway Duty & Monitoring", [
+            ["Hallway Duty Guide", ""], ["Duty Monitor Link", ""]
+          ]],
+          ["duty-schedule", "Duty Schedule", [
+            ["Weekly Duty Schedule", ""], ["Duty Locations", ""]
+          ]],
+          ["class-cover", "Class Substitution", [
+            ["Cover Schedule", ""], ["Cover Lesson Template", ""]
+          ]],
+          ["evacuation", "Evacuation & Emergency Procedures", [
+            ["Evacuation Procedures", ""], ["Staff-Only Rosters", ""]
+          ]]
+        ]
+      },
+      {
+        title: "Platforms & Professional Learning",
+        colour: "#624984",
+        sections: [
+          ["platforms", "Platforms & Links", [
+            ["BOS Learning Hub", "./index.html"], ["School Platform Links", ""]
+          ]],
+          ["workflow", "Staff Workflow Portal", [
+            ["Staff Request Forms", ""], ["Approval Process Guide", ""]
+          ]],
+          ["learning-hub", "Learning Hub", [
+            ["BOS Learning Hub", "./index.html"], ["Professional Development Modules", "./pd.html"]
+          ]],
+          ["pd-applications", "Professional Development Applications", [
+            ["PD Application Form", ""], ["PD Application Guidance", ""]
+          ]],
+          ["teacher-tools", "Teacher Tools Dashboard", [
+            ["Teacher Templates", ""], ["Digital Teaching Tools", ""]
+          ]]
+        ]
+      }
+    ];
+
+    const search = document.getElementById("search");
+    const groupsContainer = document.getElementById("groups");
+    const homeView = document.getElementById("home-view");
+    const sectionView = document.getElementById("section-view");
+    const sectionTitle = document.getElementById("section-title");
+    const documentList = document.getElementById("document-list");
+    const allSections = groups.flatMap(group => group.sections);
+
+    function renderHome() {
+      const query = search.value.trim().toLowerCase();
+      let count = 0;
+      groupsContainer.replaceChildren();
+
+      for (const group of groups) {
+        const matches = group.sections.filter(([, title, documents]) =>
+          [group.title, title, ...documents.map(([name]) => name)]
+            .some(text => text.toLowerCase().includes(query))
+        );
+        if (!matches.length) continue;
+
+        count += matches.length;
+        const section = document.createElement("section");
+        section.className = "group";
+        const heading = document.createElement("h2");
+        heading.textContent = group.title;
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        for (const [id, title, documents] of matches) {
+          const card = document.createElement("a");
+          card.className = "card";
+          card.href = "#" + id;
+          card.style.setProperty("--accent", group.colour);
+
+          const label = document.createElement("strong");
+          label.textContent = title;
+          const detail = document.createElement("span");
+          const ready = documents.filter(([, link]) => link).length;
+          detail.textContent = ready
+            ? ready + " available · " + documents.length + " listed"
+            : documents.length + " resources planned";
+
+          card.append(label, detail);
+          grid.append(card);
+        }
+
+        section.append(heading, grid);
+        groupsContainer.append(section);
+      }
+
+      document.getElementById("search-status").textContent =
+        count === 0 ? "No matching sections or documents." :
+        query ? count + (count === 1 ? " section found." : " sections found.") : "";
+    }
+
+    function showPage() {
+      const section = allSections.find(([id]) => "#" + id === location.hash);
+      homeView.hidden = Boolean(section);
+      sectionView.hidden = !section;
+      if (!section) return;
+
+      const [, title, documents] = section;
+      sectionTitle.textContent = title;
+      documentList.replaceChildren();
+
+      for (const [name, link] of documents) {
+        const row = document.createElement("li");
+        row.className = "document-row";
+
+        if (link) {
+          const anchor = document.createElement("a");
+          anchor.href = link;
+          anchor.textContent = name;
+          row.append(anchor);
+        } else {
+          const label = document.createElement("strong");
+          label.textContent = name;
+          const status = document.createElement("span");
+          status.textContent = "To be added";
+          row.append(label, status);
+        }
+
+        documentList.append(row);
+      }
+
+      window.scrollTo(0, 0);
+      sectionTitle.focus({ preventScroll: true });
+    }
+
+    search.addEventListener("input", renderHome);
+    window.addEventListener("hashchange", showPage);
+    renderHome();
+    showPage();
+  </script>
+</body>
+</html>
