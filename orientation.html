@@ -515,6 +515,83 @@
     </div>
 
 </footer>
+<style>
+  .bos-orientation-card.bos-orientation-card {
+    background-color: var(--bos-card-dark);
+    background-image:
+      linear-gradient(145deg, var(--bos-card-tint), var(--bos-card-dark)),
+      var(--bos-card-photo);
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    border-top: 4px solid #e8bd70;
+  }
 
+  .bos-orientation-card :is(h2, h3, h4, p) {
+    color: #fff;
+  }
+
+  .bos-orientation-card .bos-orientation-label {
+    color: #ffe1a6;
+  }
+
+  .bos-orientation-card svg {
+    color: #102342;
+  }
+
+  .bos-orientation-card .bos-orientation-action {
+    background: #fff7e8;
+    border-color: #fff7e8;
+    color: #241a38;
+  }
+
+  .bos-orientation-card .bos-orientation-action:is(:hover, :focus-visible) {
+    background: #ffe1a6;
+    border-color: #ffe1a6;
+    color: #241a38;
+  }
+
+  .bos-orientation-card .bos-orientation-action:focus-visible {
+    outline: 3px solid #ffe1a6;
+    outline-offset: 4px;
+  }
+</style>
+
+<script>
+  {
+    const designs = new Map([
+      ["BOS History & Identity", ["bos-campus.jpg", "#48306bc2", "#211539f7"]],
+      ["Teaching & Learning Foundations", ["teaching-learning.png", "#17666bc2", "#0b3843f7"]],
+      ["Meet the BOS Team", ["pd.conference.png", "#76334fc2", "#431827f7"]],
+      ["Curriculum & Academic Programmes", ["teaching-learning.png", "#2b5190c2", "#142949f7"]],
+      ["Staff Policies & Procedures", ["bos-campus.jpg", "#2d674ec2", "#15372af7"]],
+      ["First Week & FAQs", ["flame-towers.png", "#81452dc2", "#48251cf7"]]
+    ]);
+
+    const clean = value => value.replace(/\s+/g, " ").trim();
+
+    for (const heading of document.querySelectorAll("main h2, main h3, main h4")) {
+      const design = designs.get(clean(heading.textContent));
+      if (!design) continue;
+
+      for (let card = heading.parentElement; card && card.tagName !== "MAIN"; card = card.parentElement) {
+        const action = card.querySelector("a[href], button");
+        const label = [...card.querySelectorAll("span, p, div")].find(element =>
+          /^section\s+0[1-6]$/i.test(clean(element.textContent))
+        );
+        if (!action || !label) continue;
+
+        const [photo, tint, dark] = design;
+        card.classList.add("bos-orientation-card");
+        card.style.setProperty("--bos-card-photo", 'url("./' + photo + '")');
+        card.style.setProperty("--bos-card-tint", tint);
+        card.style.setProperty("--bos-card-dark", dark);
+        label.classList.add("bos-orientation-label");
+        action.classList.add("bos-orientation-action");
+        break;
+      }
+    }
+  }
+</script>
 </body>
 </html>
