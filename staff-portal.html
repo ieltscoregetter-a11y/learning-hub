@@ -605,5 +605,32 @@
     }
   }
 </script>
+<script>
+  {
+    const section = groups
+      .flatMap(group => group.sections)
+      .find(([id]) => id === "pd-applications");
+
+    if (section) {
+      const documents = section[2];
+      const form = [
+        "Professional Development Application Form (PDF)",
+        "./BOS-Professional-Development-Application-Form.pdf"
+      ];
+      const placeholder = documents.findIndex(([title, url]) =>
+        !url && /application form/i.test(title)
+      );
+
+      if (placeholder >= 0) {
+        documents[placeholder] = form;
+      } else if (!documents.some(([, url]) => url === form[1])) {
+        documents.unshift(form);
+      }
+
+      renderHome();
+      showPage();
+    }
+  }
+</script>
 </body>
 </html>
