@@ -472,5 +472,121 @@
     renderHome();
     showPage();
   </script>
+<style>
+  .top nav a[aria-current="page"] {
+    background: #e0bb76;
+    color: #002147;
+  }
+
+  .top nav a {
+    white-space: nowrap;
+  }
+
+  .top nav {
+    gap: 6px;
+  }
+</style>
+
+<script>
+  (() => {
+    const menu = [
+      ["home", "Home"],
+      ["platforms", "Platforms & Links"],
+      ["semester-exams", "Semester Exams"],
+      ["benchmark-assessments", "MAP Exams"],
+      ["homeroom", "Homeroom"],
+      ["class-cover", "Class Substitution"],
+      ["department-leads", "HODs Room"]
+    ];
+
+    const newResources = {
+      "platforms": [
+        ["Student Information System", ""],
+        ["Online Practice Platform", ""],
+        ["Wellbeing Platform", ""],
+        ["Digital Teaching Resources", ""],
+        ["Library Sign-up", ""],
+        ["BOS EdTech Support", ""],
+        ["Professional Development Modules", "./pd.html"],
+        ["Open BOS Hallway Pass Demo", "https://ieltscoregetter-a11y.github.io/hallway-pass/"]
+      ],
+      "semester-exams": [
+        ["Exam Guidelines", ""],
+        ["Invigilation Schedule", ""],
+        ["Term Exam Timetable", ""]
+      ],
+      "benchmark-assessments": [
+        ["Proctors & Rosters", ""],
+        ["Assessment Presentation", ""],
+        ["Proctor Testing Tips", ""],
+        ["Assessment Accommodations Guide", ""]
+      ],
+      "homeroom": [
+        ["Homeroom Scope & Sequence", ""],
+        ["Wellbeing Platform", ""]
+      ],
+      "class-cover": [
+        ["Class Cover Procedures", ""],
+        ["Emergency Cover Plans", ""],
+        ["BOS Workflow Portal", ""]
+      ],
+      "department-leads": [
+        ["HOD Meeting Agenda", ""],
+        ["Walkthrough Form", ""],
+        ["Digital Resource Subscriptions & Access", ""],
+        ["Curriculum Documents", ""],
+        ["Evidence & Documents", ""]
+      ]
+    };
+
+    for (const group of groups) {
+      for (const section of group.sections) {
+        const [id, title, documents] = section;
+
+        if (!newResources[id]) continue;
+
+        // Keep existing resources and any links already added.
+        const existingNames = new Set(documents.map(([name]) => name));
+        for (const resource of newResources[id]) {
+          if (!existingNames.has(resource[0])) {
+            documents.push(resource);
+          }
+        }
+
+        if (id === "department-leads") section[1] = "HODs Room";
+        if (id === "benchmark-assessments") section[1] = "MAP & Benchmark Assessments";
+      }
+    }
+
+    const navigation = document.querySelector(".top nav");
+    navigation.replaceChildren();
+
+    for (const [id, title] of menu) {
+      const link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent = title;
+      navigation.append(link);
+    }
+
+    function markActiveMenu() {
+      const selected = menu.find(([id]) => "#" + id === location.hash);
+      const activeHash = selected ? "#" + selected[0] :
+        document.getElementById("home-view").hidden ? "" : "#home";
+
+      for (const link of navigation.querySelectorAll("a")) {
+        if (link.getAttribute("href") === activeHash) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", markActiveMenu);
+    renderHome();
+    showPage();
+    markActiveMenu();
+  })();
+</script>
 </body>
 </html>
