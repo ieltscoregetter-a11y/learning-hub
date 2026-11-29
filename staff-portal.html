@@ -588,5 +588,22 @@
     markActiveMenu();
   })();
 </script>
+<script>
+  {
+    const section = groups
+      .flatMap(group => group.sections)
+      .find(([id]) => id === "staff-expectations");
+
+    if (section) {
+      section[1] = "Secondary Universals";
+      section[2].unshift([
+        "BOS Secondary Universals Staff Guidebook (PDF)",
+        "./BOS-Secondary-Universals-Staff-Guidebook.pdf"
+      ]);
+      renderHome();
+      showPage();
+    }
+  }
+</script>
 </body>
 </html>
