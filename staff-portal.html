@@ -715,5 +715,74 @@
     text-underline-offset: 3px;
   }
 </style>
+<style>
+  #section-view .documents .document-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 22px;
+  }
+
+  #section-view .document-list > .document-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    min-height: 86px;
+    padding: 16px;
+    background: #f3edf9;
+    border: 1px solid #ded2ed;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  #section-view .document-list > .document-row .pending {
+    background: #e8dff3;
+    color: #50376b;
+  }
+
+  #section-view .document-list > .document-row:has(> a) {
+    padding: 0;
+    border: 0;
+    background: linear-gradient(135deg, #254976, #44265d);
+  }
+
+  #section-view .document-list > .document-row > a {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+    border-radius: inherit;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  #section-view .document-list > .document-row > a:hover {
+    background: #573778;
+    text-decoration: underline;
+  }
+
+  #section-view .document-list > .document-row > a:focus-visible {
+    outline: 3px solid #f5cc83;
+    outline-offset: -5px;
+  }
+
+  @media (max-width: 900px) {
+    #section-view .documents .document-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    #section-view .documents .document-list {
+      grid-template-columns: 1fr;
+      padding: 14px;
+    }
+  }
+</style>
 </body>
 </html>
