@@ -28,6 +28,7 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+
     .header-inner { justify-content: space-between; padding-block: 13px; }
     .brand, .main-nav a { color: var(--navy); text-decoration: none; font-weight: 700; }
     .brand img { width: 44px; height: 50px; object-fit: contain; }
@@ -43,6 +44,7 @@
       background: linear-gradient(110deg, var(--navy) 20%, var(--purple) 78%, #713854);
       color: #fff;
     }
+
     h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
     h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4rem); }
     .hero p { margin-bottom: 0; max-width: 56ch; color: #fff3db; }
@@ -54,6 +56,7 @@
       gap: 20px;
       padding-bottom: 32px;
     }
+
     .filters {
       display: grid;
       gap: 14px;
@@ -62,7 +65,9 @@
       border-radius: 12px;
       background: #fff;
     }
+
     label { display: grid; gap: 5px; font-weight: 700; }
+
     select, input {
       width: 100%;
       min-width: 0;
@@ -73,18 +78,22 @@
       color: inherit;
       font: inherit;
     }
+
     #count { margin: 0 0 15px; font-weight: 700; color: #50376a; }
     .resource-group + .resource-group { margin-top: 28px; }
+
     .resource-group h2 {
       margin: 0 0 12px;
       color: var(--navy);
       font-size: 1.55rem;
     }
+
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
       gap: 12px;
     }
+
     .card {
       display: flex;
       flex-direction: column;
@@ -95,10 +104,18 @@
       border-radius: 10px;
       background: #fff;
     }
+
     .card h3 { margin: 8px 0 4px; color: var(--navy); line-height: 1.25; }
     .card p { margin: 0 0 12px; }
     .card .format { color: #553772; font-size: .85rem; font-weight: 700; }
-    .card a { margin-top: auto; align-self: flex-start; color: #402361; font-weight: 700; }
+
+    .card a {
+      margin-top: auto;
+      align-self: flex-start;
+      color: #402361;
+      font-weight: 700;
+    }
+
     #empty { padding: 16px; background: #f7edd9; border-radius: 9px; }
 
     @media (max-width: 720px) {
@@ -106,6 +123,7 @@
     }
   </style>
 </head>
+
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -113,6 +131,7 @@
         <img src="./Baku-oxford-school-Logo.png" alt="">
         Baku Oxford School · Learning Hub
       </a>
+
       <nav class="main-nav" aria-label="Learning Hub navigation">
         <a href="./index.html">Home</a>
         <a href="./orientation.html">Staff Orientation</a>
@@ -127,72 +146,261 @@
   <main class="wrap">
     <section class="hero">
       <h1>Tools &amp; Resources</h1>
-      <p>Explore teaching guides, practice activities and staff documents from the BOS Learning Hub.</p>
+      <p>Find teaching tools, Cambridge practice resources, planning templates and staff forms.</p>
     </section>
 
     <div class="catalogue">
       <aside class="filters" aria-label="Resource filters">
-        <label>Search resources
+        <label for="search">Search resources
           <input id="search" type="search" placeholder="e.g. Cambridge or PD form">
         </label>
-        <label>Category
-          <select id="category"><option value="">All categories</option></select>
+
+        <label for="category">Category
+          <select id="category">
+            <option value="">All categories</option>
+          </select>
         </label>
-        <label>Format
-          <select id="format"><option value="">Any format</option></select>
+
+        <label for="format">Format
+          <select id="format">
+            <option value="">Any format</option>
+          </select>
         </label>
       </aside>
 
       <div>
         <p id="count" role="status"></p>
         <div id="results"></div>
-        <p id="empty" hidden>No resources match these filters. Try a different keyword or format.</p>
+        <p id="empty" hidden>No resources match these filters. Try another keyword, category or format.</p>
+        <noscript>Enable JavaScript to use the resource catalogue.</noscript>
       </div>
     </div>
   </main>
 
   <script>
-    // Each entry is [title, format, description, link].
+    const resource = (title, format, description, href) => ({
+      title, format, description, href
+    });
+
+    function template(title, format, description, filename, lines) {
+      const text = ["BAKU OXFORD SCHOOL", title, "", ...lines].join("\n");
+      return { title, format, description, filename, text };
+    }
+
     const groups = [
       {
-        category: "AI & Digital",
+        category: "Gemini & Prompt Templates",
         accent: "#70489a",
         items: [
-          ["NotebookLM for Educators", "PD module", "Practise working with sources and building teaching materials.", "./notebooklm.html"],
-          ["Google Workspace Studio", "PD module", "Explore no-code workflows for everyday staff tasks.", "./google-workspace.html"],
-          ["AI Vision & Ethical Framework", "PD module", "Review responsible AI use and academic integrity.", "./ai-ethics.html"]
+          template("EduSim Prompt Template", "Prompt template",
+            "Plan an interactive simulation around a learning objective.",
+            "bos-edusim-prompt.txt", [
+              "Topic and year group:",
+              "Learning objective:",
+              "Model or process to simulate:",
+              "",
+              "Prompt: Design a simulation where learners vary one factor, predict an outcome and compare results.",
+              "Include clear controls, a reset option, two reflection questions and an explanation of the model’s limits."
+            ]),
+          template("Cambridge Exam Practice Builder", "Prompt template",
+            "Draft original practice questions for Cambridge IGCSE or AS & A Level.",
+            "bos-cambridge-practice-prompt.txt", [
+              "Qualification, subject and syllabus code:",
+              "Topic, command word and marks:",
+              "",
+              "Prompt: Write original practice questions for the topic and level above.",
+              "Provide an indicative answer, a mark breakdown and one common misconception.",
+              "Label the result as teacher-created practice and check it against the relevant syllabus."
+            ]),
+          template("Scope & Sequence Auditor", "Prompt template",
+            "Review curriculum progression, gaps and assessment alignment.",
+            "bos-scope-sequence-prompt.txt", [
+              "Subject, year group and curriculum reference:",
+              "Paste the units, objectives and assessment points:",
+              "",
+              "Prompt: Review prerequisites, progression, unnecessary repetition and assessment alignment.",
+              "For each finding, quote the relevant unit or objective, explain the issue and suggest one revision."
+            ])
+        ]
+      },
+      {
+        category: "AI Teaching Assistants",
+        accent: "#634784",
+        items: [
+          resource("Flint Master Guide", "Guide",
+            "Read Flint’s official getting-started guide for teachers.",
+            "https://help.flintk12.com/help/articles/get-started-with-flint-for-teachers"),
+          resource("Flint Class Setup", "Guide",
+            "Open Flint’s teacher resources for class and activity setup.",
+            "https://flintk12.com/teachers"),
+          resource("NotebookLM for Educators", "PD module",
+            "Practise working with sources and building teaching materials.",
+            "./notebooklm.html"),
+          resource("Gemini Storybooks", "Guide",
+            "Follow Google’s guide to creating an illustrated storybook.",
+            "https://support.google.com/gemini/answer/16434396"),
+          template("AI PD Station Guides", "Draft guide",
+            "Use three practical activities for a BOS staff PD session.",
+            "bos-ai-pd-stations.txt", [
+              "Station 1 | Lesson planning: Draft a learning objective and three observable success criteria.",
+              "Station 2 | Source-based learning: Add a sample source and verify two claims against it.",
+              "Station 3 | Assessment: Draft an exit ticket, check the answer key and revise any ambiguous item.",
+              "",
+              "Reflection: Which output did you keep, which did you revise, and what evidence supported that decision?"
+            ]),
+          resource("Google Workspace Studio", "PD module",
+            "Explore no-code workflows for everyday staff tasks.",
+            "./google-workspace.html"),
+          resource("AI Vision & Ethical Framework", "PD module",
+            "Review responsible AI use and academic integrity.",
+            "./ai-ethics.html")
         ]
       },
       {
         category: "Interactive Learning",
         accent: "#267177",
         items: [
-          ["Hallway Pass Demo", "Web tool", "Try issuing a pass and recording a return with fictional students.", "https://ieltscoregetter-a11y.github.io/hallway-pass/"],
-          ["Staff Systems & Workflows", "PD module", "Practise staff request scenarios and check your understanding.", "./staff-workflows.html"]
+          template("Project-Based Learning Assistant", "Prompt template",
+            "Guide an inquiry project with questions and feedback.",
+            "bos-pbl-assistant-prompt.txt", [
+              "Project topic and year group:",
+              "Driving question:",
+              "Final product and assessment criteria:",
+              "",
+              "Prompt: Coach the learner through planning, evidence gathering, drafting and reflection.",
+              "Ask one question at a time. Prompt the learner to explain decisions and verify sources."
+            ]),
+          resource("Hallway Pass Demo", "Web tool",
+            "Try issuing a pass and recording a return with fictional students.",
+            "https://ieltscoregetter-a11y.github.io/hallway-pass/"),
+          resource("Staff Systems & Workflows", "PD module",
+            "Practise staff request scenarios and check your understanding.",
+            "./staff-workflows.html")
         ]
       },
       {
-        category: "Assessment & Planning",
+        category: "Assessment & Test Prep",
         accent: "#a35579",
         items: [
-          ["AI & Assessment Design", "PD module", "Review ways to gather authentic evidence of learning.", "./ai-assessment.html"],
-          ["Objectives & Success Criteria", "PD module", "Write observable success criteria and plan support and challenge.", "./objectives.html"]
+          template("AI Growth Assessment Guide", "Draft guide",
+            "Plan a baseline and follow-up activity using common criteria.",
+            "bos-ai-growth-assessment.txt", [
+              "Target skill:",
+              "Baseline task and date:",
+              "Follow-up task and date:",
+              "Common success criteria:",
+              "Accessibility arrangements to confirm:",
+              "How evidence will be compared:",
+              "Next teaching step:"
+            ]),
+          resource("MAP Testing Hub", "Portal section",
+            "Open MAP and Benchmark Assessments in the BOS Staff Portal.",
+            "./staff-portal.html#benchmark-assessments"),
+          resource("PIRLS Reading Practice", "Guide",
+            "Use released reading passages, questions and scoring guides.",
+            "https://nces.ed.gov/surveys/pirls/released.asp"),
+          resource("AI & Assessment Design", "PD module",
+            "Review ways to gather authentic evidence of learning.",
+            "./ai-assessment.html"),
+          resource("Objectives & Success Criteria", "PD module",
+            "Write observable criteria and plan support and challenge.",
+            "./objectives.html")
         ]
       },
       {
         category: "Curriculum Resources",
         accent: "#3963a0",
         items: [
-          ["Programmes & Curriculum", "Guide", "Explore BOS curriculum pathways, including Cambridge IGCSE and A Level.", "./programs-and-curriculum.html"],
-          ["Teaching & Learning Foundations", "Guide", "Review classroom strategies and higher-order thinking.", "./teaching.html"]
+          resource("Twinkl Resources", "Web tool",
+            "Browse Twinkl’s public teaching-resource catalogue.",
+            "https://www.twinkl.com/"),
+          template("Lesson Planning Tool", "Template",
+            "Download an editable outline for planning a lesson.",
+            "bos-lesson-planning-template.txt", [
+              "Teacher, subject, year group and date:",
+              "Topic and curriculum reference:",
+              "Prior learning:",
+              "Learning objective:",
+              "Observable success criteria:",
+              "Starter and lesson sequence:",
+              "Support, core practice and challenge:",
+              "Check for understanding or exit ticket:",
+              "Resources and timings:",
+              "Reflection and next step:"
+            ]),
+          resource("Programmes & Curriculum", "Guide",
+            "Explore BOS curriculum pathways, including Cambridge IGCSE and A Level.",
+            "./programs-and-curriculum.html"),
+          resource("Teaching & Learning Foundations", "Guide",
+            "Review classroom strategies and higher-order thinking.",
+            "./teaching.html")
         ]
       },
       {
         category: "Forms & Documents",
         accent: "#a5652f",
         items: [
-          ["Professional Development Application Form", "PDF form", "Open the fillable BOS PD application form.", "./BOS-Professional-Development-Application-Form.pdf"],
-          ["Secondary Universals Staff Guidebook", "PDF guide", "Read the BOS guide to classroom routines, planning and student support.", "./BOS-Secondary-Universals-Staff-Guidebook.pdf"]
+          resource("Professional Development Application Form", "PDF form",
+            "Open the fillable BOS PD application form.",
+            "./BOS-Professional-Development-Application-Form.pdf"),
+          resource("Secondary Universals Staff Guidebook", "PDF guide",
+            "Read the BOS guide to classroom routines, planning and student support.",
+            "./BOS-Secondary-Universals-Staff-Guidebook.pdf"),
+          template("My Professional Goal 2026–27", "Template",
+            "Plan one professional goal, actions and evidence of progress.",
+            "bos-professional-goal.txt", [
+              "Focus area:",
+              "What I want to improve:",
+              "Where I am starting:",
+              "My measurable goal:",
+              "Actions and timetable:",
+              "Evidence I will collect:",
+              "If I encounter a barrier, then I will:",
+              "Review date and next step:"
+            ]),
+          template("Classroom AI Integration Snapshot", "Draft template",
+            "Record observations about the learning purpose and use of AI.",
+            "bos-ai-classroom-snapshot.txt", [
+              "Subject and year group:",
+              "Learning purpose:",
+              "How the tool was used:",
+              "Evidence of student thinking:",
+              "How students checked the output:",
+              "Accessibility or participation observations:",
+              "Follow-up question:"
+            ]),
+          template("Teacher Assistant Performance Report", "Draft template",
+            "Organise observations and follow-up actions for a development conversation.",
+            "bos-ta-review.txt", [
+              "Review period:",
+              "Role and responsibilities:",
+              "Cooperation with the class teacher:",
+              "Evidence of learner support:",
+              "Strengths with examples:",
+              "Development priority:",
+              "Agreed support and follow-up date:"
+            ]),
+          template("Admin Support Staff Review", "Draft template",
+            "Record service, communication and development examples.",
+            "bos-admin-review.txt", [
+              "Review period:",
+              "Role and responsibilities:",
+              "Service delivery examples:",
+              "Communication and follow-through:",
+              "Strengths:",
+              "Development priority:",
+              "Agreed action and review date:"
+            ]),
+          template("Hallway / Bus Monitor Report", "Draft template",
+            "Record supervision observations and agree a follow-up action.",
+            "bos-monitor-report.txt", [
+              "Review period and duty location:",
+              "Supervision and punctuality observations:",
+              "Handover and communication:",
+              "Positive examples:",
+              "Area for improvement:",
+              "Agreed action and follow-up date:"
+            ])
         ]
       }
     ];
@@ -202,14 +410,19 @@
     const category = byId("category");
     const format = byId("format");
     const results = byId("results");
-    const total = groups.reduce((count, group) => count + group.items.length, 0);
+    const count = byId("count");
+    const empty = byId("empty");
+
+    const total = groups.reduce((sum, group) => sum + group.items.length, 0);
 
     for (const group of groups) {
       category.add(new Option(group.category, group.category));
     }
 
-    const formats = new Set(groups.flatMap(group => group.items.map(item => item[1])));
-    for (const type of formats) format.add(new Option(type, type));
+    const formats = new Set(groups.flatMap(group => group.items.map(item => item.format)));
+    for (const type of formats) {
+      format.add(new Option(type, type));
+    }
 
     function render() {
       const keyword = search.value.trim().toLowerCase();
@@ -219,9 +432,10 @@
       for (const group of groups) {
         if (category.value && category.value !== group.category) continue;
 
-        const matches = group.items.filter(([title, type, description]) =>
-          (!format.value || type === format.value) &&
-          [title, description, type, group.category].join(" ").toLowerCase().includes(keyword)
+        const matches = group.items.filter(item =>
+          (!format.value || item.format === format.value) &&
+          [item.title, item.description, item.format, group.category]
+            .join(" ").toLowerCase().includes(keyword)
         );
 
         if (!matches.length) continue;
@@ -233,27 +447,37 @@
 
         const heading = document.createElement("h2");
         heading.textContent = group.category;
+
         const grid = document.createElement("div");
         grid.className = "cards";
 
-        for (const [title, type, description, href] of matches) {
+        for (const item of matches) {
           const card = document.createElement("article");
           card.className = "card";
+
           const badge = document.createElement("span");
           badge.className = "format";
-          badge.textContent = type;
+          badge.textContent = item.format;
 
-          const name = document.createElement("h3");
-          name.textContent = title;
-          const details = document.createElement("p");
-          details.textContent = description;
+          const title = document.createElement("h3");
+          title.textContent = item.title;
+
+          const description = document.createElement("p");
+          description.textContent = item.description;
 
           const link = document.createElement("a");
-          link.href = href;
-          link.textContent = "Open resource →";
-          link.setAttribute("aria-label", "Open " + title);
+          if (item.filename) {
+            link.href = "data:text/plain;charset=utf-8," + encodeURIComponent(item.text);
+            link.download = item.filename;
+            link.textContent = "Download template ↓";
+            link.setAttribute("aria-label", "Download " + item.title);
+          } else {
+            link.href = item.href;
+            link.textContent = "Open resource →";
+            link.setAttribute("aria-label", "Open " + item.title);
+          }
 
-          card.append(badge, name, details, link);
+          card.append(badge, title, description, link);
           grid.append(card);
         }
 
@@ -261,8 +485,8 @@
         results.append(section);
       }
 
-      byId("count").textContent = shown + " of " + total + " resources";
-      byId("empty").hidden = shown > 0;
+      count.textContent = shown + " of " + total + " resources";
+      empty.hidden = shown > 0;
     }
 
     search.addEventListener("input", render);
