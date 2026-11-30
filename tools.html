@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOS | Tools &amp; Resources</title>
+  <style>
+    :root {
+      font: 16px/1.55 system-ui, sans-serif;
+      color: #21354c;
+      background: #f5f6fa;
+      --navy: #102342;
+      --purple: #482961;
+      --gold: #e7bb71;
+      --line: #dbe2ed;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid #8f5717; outline-offset: 3px; }
+
+    .site-header { background: #fff; border-bottom: 1px solid var(--line); }
+    .header-inner, .brand, .main-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .header-inner { justify-content: space-between; padding-block: 13px; }
+    .brand, .main-nav a { color: var(--navy); text-decoration: none; font-weight: 700; }
+    .brand img { width: 44px; height: 50px; object-fit: contain; }
+    .main-nav a { padding: 6px 10px; border-radius: 6px; }
+    .main-nav a:hover { background: #f0eaf7; }
+    .main-nav a[aria-current="page"] { background: #f6e7c9; }
+
+    .hero {
+      margin: 24px 0;
+      padding: clamp(24px, 5vw, 52px);
+      border-radius: 18px;
+      border-left: 6px solid var(--gold);
+      background: linear-gradient(110deg, var(--navy) 20%, var(--purple) 78%, #713854);
+      color: #fff;
+    }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 4rem); }
+    .hero p { margin-bottom: 0; max-width: 56ch; color: #fff3db; }
+
+    .catalogue {
+      display: grid;
+      grid-template-columns: minmax(185px, 1fr) minmax(0, 3.6fr);
+      align-items: start;
+      gap: 20px;
+      padding-bottom: 32px;
+    }
+    .filters {
+      display: grid;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    label { display: grid; gap: 5px; font-weight: 700; }
+    select, input {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      border: 1px solid #98a8bb;
+      border-radius: 8px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+    }
+    #count { margin: 0 0 15px; font-weight: 700; color: #50376a; }
+    .resource-group + .resource-group { margin-top: 28px; }
+    .resource-group h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 1.55rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr));
+      gap: 12px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--group-accent);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .card h3 { margin: 8px 0 4px; color: var(--navy); line-height: 1.25; }
+    .card p { margin: 0 0 12px; }
+    .card .format { color: #553772; font-size: .85rem; font-weight: 700; }
+    .card a { margin-top: auto; align-self: flex-start; color: #402361; font-weight: 700; }
+    #empty { padding: 16px; background: #f7edd9; border-radius: 9px; }
+
+    @media (max-width: 720px) {
+      .catalogue { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./Baku-oxford-school-Logo.png" alt="">
+        Baku Oxford School · Learning Hub
+      </a>
+      <nav class="main-nav" aria-label="Learning Hub navigation">
+        <a href="./index.html">Home</a>
+        <a href="./orientation.html">Staff Orientation</a>
+        <a href="./pd.html">PD Modules</a>
+        <a href="./tools.html" aria-current="page">Tools</a>
+        <a href="./teaching.html">Teaching &amp; Learning</a>
+        <a href="./work-matters.html">Staff Essentials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Tools &amp; Resources</h1>
+      <p>Explore teaching guides, practice activities and staff documents from the BOS Learning Hub.</p>
+    </section>
+
+    <div class="catalogue">
+      <aside class="filters" aria-label="Resource filters">
+        <label>Search resources
+          <input id="search" type="search" placeholder="e.g. Cambridge or PD form">
+        </label>
+        <label>Category
+          <select id="category"><option value="">All categories</option></select>
+        </label>
+        <label>Format
+          <select id="format"><option value="">Any format</option></select>
+        </label>
+      </aside>
+
+      <div>
+        <p id="count" role="status"></p>
+        <div id="results"></div>
+        <p id="empty" hidden>No resources match these filters. Try a different keyword or format.</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Each entry is [title, format, description, link].
+    const groups = [
+      {
+        category: "AI & Digital",
+        accent: "#70489a",
+        items: [
+          ["NotebookLM for Educators", "PD module", "Practise working with sources and building teaching materials.", "./notebooklm.html"],
+          ["Google Workspace Studio", "PD module", "Explore no-code workflows for everyday staff tasks.", "./google-workspace.html"],
+          ["AI Vision & Ethical Framework", "PD module", "Review responsible AI use and academic integrity.", "./ai-ethics.html"]
+        ]
+      },
+      {
+        category: "Interactive Learning",
+        accent: "#267177",
+        items: [
+          ["Hallway Pass Demo", "Web tool", "Try issuing a pass and recording a return with fictional students.", "https://ieltscoregetter-a11y.github.io/hallway-pass/"],
+          ["Staff Systems & Workflows", "PD module", "Practise staff request scenarios and check your understanding.", "./staff-workflows.html"]
+        ]
+      },
+      {
+        category: "Assessment & Planning",
+        accent: "#a35579",
+        items: [
+          ["AI & Assessment Design", "PD module", "Review ways to gather authentic evidence of learning.", "./ai-assessment.html"],
+          ["Objectives & Success Criteria", "PD module", "Write observable success criteria and plan support and challenge.", "./objectives.html"]
+        ]
+      },
+      {
+        category: "Curriculum Resources",
+        accent: "#3963a0",
+        items: [
+          ["Programmes & Curriculum", "Guide", "Explore BOS curriculum pathways, including Cambridge IGCSE and A Level.", "./programs-and-curriculum.html"],
+          ["Teaching & Learning Foundations", "Guide", "Review classroom strategies and higher-order thinking.", "./teaching.html"]
+        ]
+      },
+      {
+        category: "Forms & Documents",
+        accent: "#a5652f",
+        items: [
+          ["Professional Development Application Form", "PDF form", "Open the fillable BOS PD application form.", "./BOS-Professional-Development-Application-Form.pdf"],
+          ["Secondary Universals Staff Guidebook", "PDF guide", "Read the BOS guide to classroom routines, planning and student support.", "./BOS-Secondary-Universals-Staff-Guidebook.pdf"]
+        ]
+      }
+    ];
+
+    const byId = id => document.getElementById(id);
+    const search = byId("search");
+    const category = byId("category");
+    const format = byId("format");
+    const results = byId("results");
+    const total = groups.reduce((count, group) => count + group.items.length, 0);
+
+    for (const group of groups) {
+      category.add(new Option(group.category, group.category));
+    }
+
+    const formats = new Set(groups.flatMap(group => group.items.map(item => item[1])));
+    for (const type of formats) format.add(new Option(type, type));
+
+    function render() {
+      const keyword = search.value.trim().toLowerCase();
+      let shown = 0;
+      results.replaceChildren();
+
+      for (const group of groups) {
+        if (category.value && category.value !== group.category) continue;
+
+        const matches = group.items.filter(([title, type, description]) =>
+          (!format.value || type === format.value) &&
+          [title, description, type, group.category].join(" ").toLowerCase().includes(keyword)
+        );
+
+        if (!matches.length) continue;
+        shown += matches.length;
+
+        const section = document.createElement("section");
+        section.className = "resource-group";
+        section.style.setProperty("--group-accent", group.accent);
+
+        const heading = document.createElement("h2");
+        heading.textContent = group.category;
+        const grid = document.createElement("div");
+        grid.className = "cards";
+
+        for (const [title, type, description, href] of matches) {
+          const card = document.createElement("article");
+          card.className = "card";
+          const badge = document.createElement("span");
+          badge.className = "format";
+          badge.textContent = type;
+
+          const name = document.createElement("h3");
+          name.textContent = title;
+          const details = document.createElement("p");
+          details.textContent = description;
+
+          const link = document.createElement("a");
+          link.href = href;
+          link.textContent = "Open resource →";
+          link.setAttribute("aria-label", "Open " + title);
+
+          card.append(badge, name, details, link);
+          grid.append(card);
+        }
+
+        section.append(heading, grid);
+        results.append(section);
+      }
+
+      byId("count").textContent = shown + " of " + total + " resources";
+      byId("empty").hidden = shown > 0;
+    }
+
+    search.addEventListener("input", render);
+    category.addEventListener("change", render);
+    format.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
