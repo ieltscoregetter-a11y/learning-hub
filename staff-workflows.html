@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOS | Staff Systems &amp; Workflows</title>
+  <style>
+    :root {
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #20344b;
+      background: #f2f5fa;
+      --navy: #102342;
+      --purple: #482961;
+      --gold: #e7bb71;
+      --line: #dce3ef;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: #523276; font-weight: 700; }
+    :focus-visible { outline: 3px solid #946018; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: auto; }
+
+    header { background: white; border-bottom: 1px solid var(--line); }
+    header .wrap, .brand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header .wrap { justify-content: space-between; padding: 12px 0; }
+    .brand img { width: 44px; height: 50px; object-fit: contain; }
+
+    .hero {
+      margin: 24px 0;
+      padding: clamp(24px, 5vw, 52px);
+      border-radius: 20px;
+      border-bottom: 5px solid var(--gold);
+      background: linear-gradient(115deg, #102342, #482961 75%, #743955);
+      color: white;
+    }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 8px 0; }
+    h2 { margin-top: 0; }
+    .hero p { margin-bottom: 0; max-width: 65ch; }
+    .eyebrow { color: #ffe1a6; font-weight: 700; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(0, 2.8fr);
+      gap: 18px;
+      align-items: start;
+      padding-bottom: 28px;
+    }
+    .panel {
+      padding: clamp(16px, 3vw, 26px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+    #chapters { display: grid; gap: 5px; }
+    button, input { font: inherit; }
+    button {
+      padding: 8px 13px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--purple);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; cursor: default; }
+    #chapters button, .secondary {
+      text-align: left;
+      color: var(--navy);
+      background: #f0edf8;
+    }
+    #chapters button[aria-current="step"] {
+      color: white;
+      background: var(--purple);
+    }
+
+    .progress { display: flex; align-items: center; gap: 12px; }
+    progress { flex: 1; min-width: 40px; accent-color: var(--purple); }
+    #position { color: #52657a; font-weight: 700; }
+    .callout {
+      margin-block: 14px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--gold);
+      background: #fcf4e6;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 12px 0; }
+    legend { padding-inline: 5px; font-weight: 700; }
+    .option { display: block; padding: 5px; }
+    #certificate-form { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+    #full-name { display: block; width: min(100%, 360px); padding: 8px; margin: 6px 0 12px; }
+
+    #certificate {
+      padding: 24px;
+      border: 6px double #a97832;
+      text-align: center;
+      color: var(--navy);
+    }
+    #certificate img { height: 72px; }
+    #recipient { font-size: 1.8rem; overflow-wrap: anywhere; }
+
+    @media (max-width: 720px) {
+      .layout { grid-template-columns: 1fr; }
+      #chapters { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 14mm; }
+      body:has(#certificate:not([hidden])) .screen { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <img src="./Baku-oxford-school-Logo.png" alt="">
+          <strong>Baku Oxford School · Professional Development</strong>
+        </div>
+        <a href="./pd.html#modules">← Back to PD Modules</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="eyebrow">Staff Essentials</span>
+        <h1>Staff Systems &amp; Workflows</h1>
+        <p>Choose the right request type, prepare the information a reviewer needs and practise tracking a decision.</p>
+      </section>
+
+      <div class="layout">
+        <aside class="panel">
+          <h2>Chapters</h2>
+          <nav id="chapters" aria-label="Chapters"></nav>
+        </aside>
+
+        <section class="panel">
+          <div class="progress">
+            <label for="progress">Progress</label>
+            <progress id="progress" value="0" max="10"></progress>
+            <strong id="count">0/10</strong>
+          </div>
+          <p id="position"></p>
+          <h2 id="chapter-title" tabindex="-1"></h2>
+          <div id="content"></div>
+          <p id="chapter-status" role="status"></p>
+
+          <div class="controls">
+            <button type="button" class="secondary" id="previous">Previous</button>
+            <button type="button" id="next">Complete &amp; continue</button>
+          </div>
+
+          <form id="certificate-form" hidden>
+            <label for="full-name">Name on certificate</label>
+            <input id="full-name" maxlength="90" autocomplete="name" required>
+            <button type="submit">Download certificate</button>
+            <p>Choose <strong>Save as PDF</strong> in the print window.</p>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <section id="certificate" hidden>
+    <img src="./Baku-oxford-school-Logo.png" alt="Baku Oxford School logo">
+    <p>Baku Oxford School · Professional Development</p>
+    <h2>Certificate of Completion</h2>
+    <p>Presented to</p>
+    <h3 id="recipient"></h3>
+    <p>For completing <strong>Staff Systems &amp; Workflows</strong></p>
+    <p id="certificate-date"></p>
+    <p><strong>Aygun Mammadova</strong><br>General Manager</p>
+  </section>
+
+  <script>
+    const lessons = [
+      {
+        title: "The Workflows Hub",
+        body: `
+          <p>Choose a request type that matches what you need, complete the required fields and make a note of where to check the decision.</p>
+          <ol>
+            <li>Open the form for the request type.</li>
+            <li>Provide dates, a reason and any relevant supporting information.</li>
+            <li>Review the details, submit the request and check its status.</li>
+          </ol>
+          <div class="callout"><strong>Practise the full cycle</strong>
+            <p>Open the <a href="./pd-requests-demo.html">PD Requests Demo</a>, submit a sample and use Reviewer demo to approve or decline it.</p>
+          </div>
+          <p>This is a training scenario. The demonstration saves sample requests in your browser.</p>
+        `
+      },
+      {
+        title: "Leave for Teachers",
+        body: `
+          <p>Prepare the requested dates and identify any lessons, duties or scheduled meetings that need cover.</p>
+          <ul>
+            <li>Make clear whether your request is for a full day or part of a day.</li>
+            <li>Prepare lesson instructions or handover notes where required.</li>
+            <li>Check for a decision before treating leave as approved.</li>
+          </ul>
+          <div class="callout"><strong>Practice scenario</strong>
+            <p>You need to leave after lunch on Thursday. List the exact time and the lessons and duties that require cover.</p>
+          </div>
+        `
+      },
+      {
+        title: "Leave for Non-Teaching Staff",
+        body: `
+          <p>Include the dates or hours requested and consider which service tasks or commitments may need a handover.</p>
+          <ul>
+            <li>Identify any deadlines, bookings or scheduled support tasks affected.</li>
+            <li>Say what can wait and what needs someone to cover it.</li>
+            <li>Check the leave guidance for the correct submission route for your role.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Knowledge Check 1",
+        question: "A teacher has submitted a leave request and sees Pending review. What should they do?",
+        options: [
+          "Assume the leave is approved because the form was submitted.",
+          "Check the decision through the designated channel and prepare cover details if needed.",
+          "Send the same request again under a different type."
+        ],
+        answer: 1,
+        explanation: "Pending review means the request still needs a decision."
+      },
+      {
+        title: "Field Trip Request",
+        body: `
+          <p>Set out the educational purpose, group, destination, date and proposed itinerary.</p>
+          <ul>
+            <li>Prepare transport, supervision and accessibility details.</li>
+            <li>List estimated costs and any planning documents required by the school's trip procedure.</li>
+            <li>Check approval and communication requirements before confirming arrangements.</li>
+          </ul>
+          <div class="callout"><strong>Practice scenario</strong>
+            <p>Plan a museum visit. Explain what students will learn and identify one accessibility question to resolve before booking.</p>
+          </div>
+        `
+      },
+      {
+        title: "Work Order Request",
+        body: `
+          <p>Give the team enough information to locate and assess the issue.</p>
+          <ul>
+            <li>Include the building, floor, room and item affected.</li>
+            <li>Describe what you observed, when it began and how it affects the room or service.</li>
+            <li>Attach a relevant photo if appropriate. Follow the school’s immediate reporting procedure for urgent hazards.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Housing Maintenance",
+        body: `
+          <p>Use this chapter as a practice example where staff accommodation support applies.</p>
+          <ul>
+            <li>Record the unit reference, affected area and type of fault.</li>
+            <li>Describe the impact and provide availability for access through the designated channel.</li>
+            <li>Use the accommodation team’s urgent contact route when immediate attention is needed.</li>
+          </ul>
+        `
+      },
+      {
+        title: "Event Equipment",
+        body: `
+          <p>Make it easy for the team to check availability and plan delivery and collection.</p>
+          <ul>
+            <li>Include the event, venue, date and setup time.</li>
+            <li>List the items and quantities needed.</li>
+            <li>Provide a contact and specify when the equipment can be collected or returned.</li>
+          </ul>
+          <div class="callout"><strong>Practice scenario</strong>
+            <p>For a student exhibition, request two microphones and twelve display boards. Include when and where they need to be set up.</p>
+          </div>
+        `
+      },
+      {
+        title: "Knowledge Check 2",
+        question: "Which details make an event equipment request ready for review?",
+        options: [
+          "The event title and a note saying equipment is needed.",
+          "The number of attendees and the name of the organiser.",
+          "The venue, setup time, items and quantities, and a contact for collection."
+        ],
+        answer: 2,
+        explanation: "These details let the team check stock, schedule setup and arrange collection."
+      },
+      {
+        title: "Quick Reference",
+        body: `
+          <dl>
+            <dt><strong>Teacher leave</strong></dt><dd>Dates or hours, affected lessons and duties, cover details.</dd>
+            <dt><strong>Non-teaching staff leave</strong></dt><dd>Dates or hours, service tasks affected, handover.</dd>
+            <dt><strong>Field trip</strong></dt><dd>Learning purpose, itinerary, student group, transport, supervision and costs.</dd>
+            <dt><strong>Work order</strong></dt><dd>Exact location, fault, impact and urgency.</dd>
+            <dt><strong>Housing maintenance</strong></dt><dd>Unit reference, fault and availability for access, where applicable.</dd>
+            <dt><strong>Event equipment</strong></dt><dd>Venue, setup time, quantities and collection arrangements.</dd>
+          </dl>
+          <div class="callout"><strong>Open a resource</strong>
+            <ul>
+              <li><a href="./staff-portal.html#pd-applications">PD Application Form in the Staff Portal</a></li>
+              <li><a href="./pd-requests-demo.html">PD Requests Demo</a></li>
+            </ul>
+          </div>
+        `
+      }
+    ];
+
+    const byId = id => document.getElementById(id);
+    const status = byId("chapter-status");
+    const title = byId("chapter-title");
+    const next = byId("next");
+    const previous = byId("previous");
+    const certificateForm = byId("certificate-form");
+    const chapterKey = "bosStaffWorkflowsChapters";
+    const progressKey = "bosPDProgress";
+    const completed = new Set();
+    let current = 0;
+
+    function read(key, fallback) {
+      try {
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    const saved = read(chapterKey, []);
+    if (Array.isArray(saved)) {
+      for (const index of saved) {
+        if (Number.isInteger(index) && index >= 0 && index < lessons.length) {
+          completed.add(index);
+        }
+      }
+    }
+
+    function saveProgress() {
+      try {
+        const savedProgress = read(progressKey, {});
+        const progress = savedProgress &&
+          typeof savedProgress === "object" &&
+          !Array.isArray(savedProgress) ? savedProgress : {};
+
+        const finished = completed.size === lessons.length;
+        if (finished || progress["staff-systems"] !== "Completed") {
+          progress["staff-systems"] = finished ? "Completed" : "In progress";
+        }
+
+        localStorage.setItem(chapterKey, JSON.stringify([...completed]));
+        localStorage.setItem(progressKey, JSON.stringify(progress));
+      } catch {
+        // Completion is still available for this visit.
+      }
+    }
+
+    function render(focusTitle = false) {
+      const chapter = lessons[current];
+      const isQuiz = Boolean(chapter.question);
+      const isLast = current === lessons.length - 1;
+      const finished = completed.size === lessons.length;
+
+      title.textContent = chapter.title;
+      byId("position").textContent = "Chapter " + (current + 1) + " of " + lessons.length;
+      byId("progress").value = completed.size;
+      byId("count").textContent = completed.size + "/" + lessons.length;
+      certificateForm.hidden = !finished;
+
+      const navigation = byId("chapters");
+      navigation.replaceChildren();
+      lessons.forEach((lesson, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = (index + 1) + ". " + lesson.title + (completed.has(index) ? " ✓" : "");
+        if (index === current) button.setAttribute("aria-current", "step");
+        button.addEventListener("click", () => {
+          current = index;
+          status.textContent = "";
+          render(true);
+        });
+        navigation.append(button);
+      });
+
+      const content = byId("content");
+      content.innerHTML = chapter.body || "";
+      previous.disabled = current === 0;
+      next.disabled = (isQuiz && !completed.has(current)) || (isLast && finished);
+      next.textContent = isLast ? "Complete chapter" :
+        completed.has(current) ? "Next chapter" : "Complete & continue";
+
+      if (isQuiz) {
+        const quiz = document.createElement("form");
+        const choices = chapter.options.map((option, index) => `
+          <label class="option">
+            <input type="radio" name="answer" value="${index}" required> ${option}
+          </label>
+        `).join("");
+
+        quiz.innerHTML = `
+          <fieldset><legend>${chapter.question}</legend>${choices}</fieldset>
+          <button type="submit">Check answer</button>
+        `;
+
+        quiz.addEventListener("submit", event => {
+          event.preventDefault();
+          const answer = Number(new FormData(quiz).get("answer"));
+
+          if (answer !== chapter.answer) {
+            status.textContent = "Try again. Revisit the related chapters if needed.";
+            return;
+          }
+
+          completed.add(current);
+          saveProgress();
+          render(true);
+          status.textContent = "Correct. " + chapter.explanation;
+        });
+        content.append(quiz);
+      }
+
+      if (focusTitle) title.focus();
+    }
+
+    previous.addEventListener("click", () => {
+      current -= 1;
+      status.textContent = "";
+      render(true);
+    });
+
+    next.addEventListener("click", () => {
+      completed.add(current);
+      saveProgress();
+
+      if (current < lessons.length - 1) {
+        current += 1;
+        status.textContent = "";
+      } else {
+        status.textContent = completed.size === lessons.length
+          ? "Module completed. Your certificate is ready below."
+          : "Complete the remaining chapters and both knowledge checks to unlock your certificate.";
+      }
+
+      render(true);
+    });
+
+    certificateForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (completed.size !== lessons.length) return;
+
+      const input = byId("full-name");
+      const name = input.value.trim();
+      if (!name) {
+        input.value = "";
+        input.reportValidity();
+        return;
+      }
+
+      byId("recipient").textContent = name;
+      byId("certificate-date").textContent = new Date().toLocaleDateString("en-GB", {
+        day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Baku"
+      });
+
+      const certificate = byId("certificate");
+      certificate.hidden = false;
+      window.print();
+      certificate.hidden = true;
+    });
+
+    saveProgress();
+    render();
+  </script>
+</body>
+</html>
