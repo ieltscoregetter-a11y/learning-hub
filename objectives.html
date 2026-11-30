@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOS | Objectives &amp; Success Criteria</title>
+  <style>
+    :root {
+      --navy: #102342;
+      --purple: #482961;
+      --gold: #e6bd78;
+      --ink: #233550;
+      --line: #d9dfea;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: var(--ink);
+      background: #f4f6fb;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    a { color: #4e2f70; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1, h2 { font-family: Georgia, serif; }
+    h1 { font-size: clamp(2.25rem, 6vw, 4rem); margin: .3em 0; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin-top: 0; }
+    h3 { margin-top: 0; }
+    :focus-visible { outline: 3px solid #88520c; outline-offset: 4px; }
+    .wrap { width: min(1060px, calc(100% - 32px)); margin-inline: auto; }
+
+    .top { background: #fff; border-bottom: 1px solid var(--line); }
+    .top .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--navy); }
+    .brand img { width: 44px; height: 48px; object-fit: contain; }
+
+    .hero {
+      margin-top: 24px;
+      padding: clamp(24px, 6vw, 60px);
+      border-radius: 20px;
+      border-bottom: 5px solid var(--gold);
+      background: linear-gradient(115deg, #102342, #482961 72%, #632d51);
+      color: #fff;
+    }
+
+    .hero p { max-width: 62ch; }
+    .category { color: #ffe1a6; font-weight: 700; }
+
+    .panel {
+      margin-block: 22px;
+      padding: clamp(18px, 4vw, 32px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: var(--navy);
+    }
+
+    .grid { display: grid; gap: 14px; }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tile { border-radius: 12px; padding: 18px; }
+    .objective { background: #eaf0fb; }
+    .criteria { background: #f1eaf8; }
+    .support { background: #e9f5ef; border-top: 4px solid #287653; }
+    .core { background: #edf1fb; border-top: 4px solid #3e59a0; }
+    .challenge { background: #f9edf2; border-top: 4px solid #98446a; }
+    .example { margin-top: 16px; }
+    .tile p:last-child, .tile ul:last-child { margin-bottom: 0; }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    legend { font-weight: 700; padding-inline: 5px; }
+    .option { display: block; margin-block: 6px; }
+    button, .button {
+      display: inline-block;
+      background: #482961;
+      color: #fff;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover, button:hover { background: #602f77; }
+    input[type="text"] {
+      display: block;
+      width: min(100%, 420px);
+      margin: 6px 0 12px;
+      padding: 9px 12px;
+      border: 1px solid #8393ac;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    footer { padding: 5px 0 28px; }
+    #certificate {
+      padding: 36px;
+      text-align: center;
+      border: 6px double #aa7930;
+      background: #fff;
+      color: #102342;
+    }
+
+    #certificate img { width: 74px; height: 80px; object-fit: contain; }
+    #recipient { font-size: 2rem; overflow-wrap: anywhere; }
+    @media (max-width: 650px) {
+      .two, .three { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      @page { size: landscape; margin: 14mm; }
+      body:has(#certificate:not([hidden])) .screen { display: none; }
+      #certificate { padding: 20px; break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="screen">
+    <header class="top">
+      <div class="wrap">
+        <div class="brand">
+          <img src="./Baku-oxford-school-Logo.png" alt="">
+          <strong>Baku Oxford School · Professional Development</strong>
+        </div>
+        <a href="./pd.html#modules">← Back to PD Modules</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="category">Teaching &amp; Learning</div>
+        <h1>Objectives &amp; Success Criteria</h1>
+        <p>Write a clear learning objective, identify evidence of success and plan support and challenge around the same learning goal.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Watch the video</h2>
+        <video id="module-video" controls playsinline preload="metadata"
+          src="./objectives.mp4" aria-label="Objectives and Success Criteria training video"></video>
+        <p id="video-status" role="status"></p>
+        <p>As you watch, note one way to make an objective clearer and one way to check what students have learned.</p>
+      </section>
+
+      <section class="panel">
+        <h2>What students learn and how they show it</h2>
+        <div class="grid two">
+          <article class="tile objective">
+            <h3>Learning objective</h3>
+            <p>State the knowledge, understanding or skill students should develop. Use a precise verb and name what students will apply it to.</p>
+            <p><strong>Example</strong> · Explain how the angle of a ramp affects the distance a toy car travels.</p>
+          </article>
+          <article class="tile criteria">
+            <h3>Success criteria</h3>
+            <p>Describe what you would look for in student work to see whether the objective has been met.</p>
+            <ul>
+              <li>I can state how travel distance changed as the ramp angle increased.</li>
+              <li>I can support my statement with two measurements from the results.</li>
+              <li>I can use those results to explain the relationship.</li>
+            </ul>
+          </article>
+        </div>
+        <p class="example"><strong>Planning example</strong> · Measuring distances is the activity. Explaining the relationship using the measurements is the learning.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Plan support, core practice and challenge</h2>
+        <p>Keep the same objective for everyone. Vary the scaffolding, independence and depth of reasoning.</p>
+        <div class="grid three">
+          <article class="tile support">
+            <h3>Support</h3>
+            <p>Give students a labelled results table and a sentence frame. Ask them to describe the pattern and point to two measurements that support it.</p>
+          </article>
+          <article class="tile core">
+            <h3>Core</h3>
+            <p>Ask students to interpret the full table independently and write a short explanation supported by two measurements.</p>
+          </article>
+          <article class="tile challenge">
+            <h3>Challenge</h3>
+            <p>Ask students to examine an unusual result and explain whether it changes their conclusion. Have them suggest one way to check it.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Try it in your next lesson</h2>
+        <ol>
+          <li>Choose one objective from a lesson you are teaching this week.</li>
+          <li>Rewrite it to name the knowledge or skill students will develop.</li>
+          <li>Write two or three observable success criteria in student-friendly language.</li>
+          <li>Plan one scaffold and one extension. Use an exit question to collect evidence against a criterion.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>Knowledge check</h2>
+        <form id="quiz">
+          <fieldset>
+            <legend>1. Which option states a learning objective?</legend>
+            <label class="option"><input type="radio" name="q1" value="a" required> Complete the worksheet on graphs.</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Compare two graphs and explain a difference using data.</label>
+            <label class="option"><input type="radio" name="q1" value="c"> Work in pairs for ten minutes.</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Which success criterion gives observable evidence?</legend>
+            <label class="option"><input type="radio" name="q2" value="a" required> I can understand the topic.</label>
+            <label class="option"><input type="radio" name="q2" value="b"> I can finish on time.</label>
+            <label class="option"><input type="radio" name="q2" value="c"> I can cite one data point from each graph to support my comparison.</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Which approach keeps the same learning goal?</legend>
+            <label class="option"><input type="radio" name="q3" value="a" required> Offer a sentence frame for the comparison and ask others to justify a more subtle difference.</label>
+            <label class="option"><input type="radio" name="q3" value="b"> Ask students who need support to colour the graph without interpreting it.</label>
+            <label class="option"><input type="radio" name="q3" value="c"> Give everyone an unrelated task.</label>
+          </fieldset>
+
+          <button type="submit">Check my answers</button>
+          <p id="result" role="status"></p>
+        </form>
+
+        <form id="certificate-form" hidden>
+          <label for="full-name"><strong>Name as it should appear on your certificate</strong></label>
+          <input id="full-name" type="text" autocomplete="name" maxlength="90" required>
+          <button type="submit">Download certificate</button>
+          <p>Choose <strong>Save as PDF</strong> in the print window.</p>
+        </form>
+      </section>
+
+      <footer><a href="./pd.html#modules">← Back to PD Modules</a></footer>
+    </main>
+  </div>
+
+  <section id="certificate" hidden>
+    <img src="./Baku-oxford-school-Logo.png" alt="Baku Oxford School logo">
+    <p>Baku Oxford School · Professional Development</p>
+    <h2>Certificate of Completion</h2>
+    <p>Presented to</p>
+    <h3 id="recipient"></h3>
+    <p>For completing <strong>Objectives &amp; Success Criteria</strong></p>
+    <p id="certificate-date"></p>
+    <p><strong>Aygun Mammadova</strong><br>General Manager</p>
+  </section>
+
+  <script>
+    const byId = id => document.getElementById(id);
+    const storageKey = "bosPDProgress";
+    const moduleId = "objectives";
+    const result = byId("result");
+    const certificateForm = byId("certificate-form");
+
+    function readProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function writeStatus(status) {
+      try {
+        const progress = readProgress();
+        progress[moduleId] = status;
+        localStorage.setItem(storageKey, JSON.stringify(progress));
+      } catch {
+        // The quiz and certificate can still be used without local storage.
+      }
+    }
+
+    if (readProgress()[moduleId] === "Completed") {
+      certificateForm.hidden = false;
+      result.textContent = "Module completed. You can save your certificate below.";
+    } else {
+      writeStatus("In progress");
+    }
+
+    const video = byId("module-video");
+    function showVideoError() {
+      byId("video-status").textContent = "The video is currently unavailable.";
+    }
+    video.addEventListener("error", showVideoError);
+    if (video.error) showVideoError();
+
+    byId("quiz").addEventListener("submit", event => {
+      event.preventDefault();
+      const answers = new FormData(event.currentTarget);
+      const key = { q1: "b", q2: "c", q3: "a" };
+      const missed = Object.keys(key).filter(question => answers.get(question) !== key[question]);
+
+      if (missed.length) {
+        const numbers = missed.map(question => question.slice(1)).join(", ");
+        result.textContent = (3 - missed.length) + "/3 correct. Review question(s) " + numbers + " and try again.";
+        return;
+      }
+
+      writeStatus("Completed");
+      result.textContent = "3/3 correct. Module completed.";
+      certificateForm.hidden = false;
+    });
+
+    certificateForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const input = byId("full-name");
+      const name = input.value.trim();
+
+      if (!name) {
+        input.value = "";
+        input.reportValidity();
+        return;
+      }
+
+      byId("recipient").textContent = name;
+      byId("certificate-date").textContent = new Date().toLocaleDateString("en-GB", {
+        day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Baku"
+      });
+
+      const certificate = byId("certificate");
+      certificate.hidden = false;
+      window.print();
+      certificate.hidden = true;
+    });
+  </script>
+</body>
+</html>
