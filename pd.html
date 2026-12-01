@@ -1,983 +1,782 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>BOS | Professional Development</title>
-
-<link rel="stylesheet" href="./style.css">
-
-<style>/* PREMIUM PD MODULE DESIGN */
-
-#moduleGrid {
-    gap: 26px;
-}
-
-#moduleGrid .module-card {
-    --accent: #1764a0;
-    --dark: #002147;
-    --light: #eaf4ff;
-
-    position: relative;
-    overflow: hidden;
-    padding: 25px;
-    padding-top: 155px;
-    border-radius: 18px;
-    border: 1px solid #dce3eb;
-    background: linear-gradient(
-        160deg, white 45%, var(--light) 100%
-    );
-    box-shadow: 0 8px 25px rgba(0,33,71,.07);
-    transition: transform .25s, box-shadow .25s;
-}
-
-#moduleGrid .module-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 35px rgba(0,33,71,.15);
-}
-
-/* Decorative module covers */
-
-#moduleGrid .module-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 130px;
-    background:
-        radial-gradient(
-            circle at 85% 10%,
-            rgba(255,255,255,.30),
-            transparent 45%
-        ),
-        linear-gradient(
-            120deg, var(--dark), var(--accent)
-        );
-}
-
-#moduleGrid .module-card::after {
-    content: "";
-    position: absolute;
-    top: 15px;
-    right: 25px;
-    width: 100px;
-    height: 100px;
-    border: 1px solid rgba(255,255,255,.22);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 20px rgba(255,255,255,.08),
-        0 0 0 40px rgba(255,255,255,.04);
-    pointer-events: none;
-}
-
-/* Sustainability */
-
-#moduleGrid .module-card:nth-child(1) {
-    --accent: #37a77a;
-    --dark: #064e3b;
-    --light: #e9f8ef;
-}
-
-/* AI Ethics */
-
-#moduleGrid .module-card:nth-child(2) {
-    --accent: #8959ce;
-    --dark: #39216b;
-    --light: #f4edff;
-}
-
-/* Google Workspace */
-
-#moduleGrid .module-card:nth-child(3) {
-    --accent: #1689cb;
-    --dark: #114799;
-    --light: #e9f5ff;
-}
-
-/* AI Literacy */
-
-#moduleGrid .module-card:nth-child(4) {
-    --accent: #0891b2;
-    --dark: #164e63;
-    --light: #ecfeff;
-}
-
-/* NotebookLM */
-
-#moduleGrid .module-card:nth-child(5) {
-    --accent: #6366f1;
-    --dark: #312e81;
-    --light: #eef2ff;
-}
-
-/* Chalkie */
-
-#moduleGrid .module-card:nth-child(6) {
-    --accent: #db9c35;
-    --dark: #92400e;
-    --light: #fffbeb;
-}
-
-/* Teaching and Learning */
-
-#moduleGrid .module-card:nth-child(7),
-#moduleGrid .module-card:nth-child(8) {
-    --accent: #3984bd;
-    --dark: #163d65;
-    --light: #edf6ff;
-}
-
-/* Safety and Compliance */
-
-#moduleGrid .module-card:nth-child(9),
-#moduleGrid .module-card:nth-child(10),
-#moduleGrid .module-card:nth-child(11) {
-    --accent: #be496c;
-    --dark: #701d3d;
-    --light: #fff0f4;
-}
-
-/* Staff Essentials */
-
-#moduleGrid .module-card:nth-child(12),
-#moduleGrid .module-card:nth-child(13),
-#moduleGrid .module-card:nth-child(14) {
-    --accent: #c5a059;
-    --dark: #55421e;
-    --light: #fff8eb;
-}
-
-/* Module icons */
-
-#moduleGrid .bos-icon {
-    position: absolute;
-    top: 27px;
-    left: 25px;
-    width: 76px;
-    height: 76px;
-    border-radius: 18px;
-    background: rgba(255,255,255,.18);
-    color: white;
-    border: 1px solid rgba(255,255,255,.35);
-    z-index: 1;
-}
-
-#moduleGrid .bos-icon svg {
-    width: 37px;
-    height: 37px;
-    stroke: white;
-}
-
-/* Workspace cover image */
-
-#moduleGrid .module-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 130px;
-    object-fit: cover;
-    border: none;
-    border-radius: 0;
-    z-index: 1;
-}
-
-/* Category labels */
-
-#moduleGrid .module-category {
-    background: var(--light);
-    color: var(--dark);
-    border: 1px solid var(--accent);
-    padding: 6px 12px;
-    border-radius: 20px;
-    width: fit-content;
-    font-size: 11px;
-    margin-top: 0;
-}
-
-#moduleGrid .module-card h3 {
-    color: var(--dark);
-    font-size: 23px;
-    line-height: 1.35;
-}
-
-#moduleGrid .module-card p {
-    line-height: 1.7;
-    color: #526174;
-}
-
-#moduleGrid .module-status {
-    background: var(--light);
-    color: var(--dark);
-    border: 1px solid var(--accent);
-}
-
-#moduleGrid .bos-button {
-    background: linear-gradient(
-        120deg, var(--dark), var(--accent)
-    );
-    color: white;
-    border: none;
-    border-radius: 10px;
-}
-
-#moduleGrid .unavailable {
-    border: 1px dashed #b6c3d3;
-    background: rgba(255,255,255,.65);
-}
-
-#moduleGrid .completed .module-status {
-    background: #dcfce7;
-    color: #166534;
-    border-color: #86cda0;
-}
-
-.pd-progress {
-    margin-bottom: 30px;
-}
-
-.progress-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 15px;
-    color: var(--navy);
-}
-
-.progress-heading h3 {
-    margin: 0;
-}
-
-.search-box {
-    width: 100%;
-    padding: 17px 20px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font: inherit;
-    background: white;
-    color: var(--text);
-}
-
-.search-box:focus {
-    outline: 2px solid var(--gold);
-}
-
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 22px 0;
-}
-
-.filter {
-    padding: 10px 18px;
-    border: 1px solid var(--border);
-    background: white;
-    color: var(--navy);
-    border-radius: 25px;
-    cursor: pointer;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.filter:hover {
-    border-color: var(--gold);
-}
-
-.filter.active {
-    background: var(--navy);
-    color: white;
-}
-
-.module-category {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    font-weight: 700;
-    color: #92702f;
-    margin-top: 20px;
-}
-
-.module-card {
-    min-height: 300px;
-}
-
-.module-status {
-    align-self: flex-start;
-    border-radius: 20px;
-    background: #edf2f8;
-    color: var(--navy);
-    padding: 5px 12px;
-    font-size: 11px;
-    font-weight: 700;
-    margin: 15px 0;
-}
-
-.module-card.completed {
-    border-color: #76c69c;
-}
-
-.module-card.completed .module-status {
-    background: #e4f7ed;
-    color: #16734a;
-}
-
-.unavailable {
-    background: #edf1f5;
-    color: #64748b;
-    padding: 13px;
-    text-align: center;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-#moduleCount {
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.pd-intro {
-    color: var(--muted);
-    margin-bottom: 30px;
-}
-
-.empty-message {
-    grid-column: 1 / -1;
-    padding: 30px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    text-align: center;
-}
-
-.hero-subtitle {
-    color: #dfbf7d !important;
-    font-size: 20px !important;
-    font-weight: 600;
-}
-
-.pd-hero {
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0,33,71,0.96),
-            rgba(0,33,71,0.78),
-            rgba(0,33,71,0.20)
-        ),
-        url("./pd.conference.png") center / cover no-repeat;
-}
-
-.pd-hero h1 {
-    max-width: 700px;
-}
-
-.pd-motto {
-    color: #dfbf7d;
-    font-family: Georgia, serif;
-    font-size: 24px;
-    font-style: italic;
-    margin-bottom: 15px;
-}
-
-.module-image {
-    width: 100%;
-    height: 165px;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 10px;
-    border: 1px solid #dce3eb;
-    margin-bottom: 15px;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOS | Professional Development</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        #moduleGrid {
+            gap: 26px;
+        }
+
+        #moduleGrid .module-card {
+            --accent: #1764a0;
+            --dark: #002147;
+            --light: #eaf4ff;
+
+            position: relative;
+            overflow: hidden;
+            padding: 155px 25px 25px;
+            border-radius: 18px;
+            border: 1px solid #dce3eb;
+            background: linear-gradient(160deg, white 45%, var(--light) 100%);
+            box-shadow: 0 8px 25px rgba(0, 33, 71, .07);
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        #moduleGrid .module-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(0, 33, 71, .15);
+        }
+
+        #moduleGrid .module-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 130px;
+            background:
+                radial-gradient(circle at 85% 10%, rgba(255, 255, 255, .30), transparent 45%),
+                linear-gradient(120deg, var(--dark), var(--accent));
+        }
+
+        #moduleGrid .module-card::after {
+            content: "";
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 20px rgba(255, 255, 255, .08),
+                0 0 0 40px rgba(255, 255, 255, .04);
+            pointer-events: none;
+        }
+
+        #moduleGrid .module-card:nth-child(1) {
+            --accent: #37a77a;
+            --dark: #064e3b;
+            --light: #e9f8ef;
+        }
+
+        #moduleGrid .module-card:nth-child(2) {
+            --accent: #8959ce;
+            --dark: #39216b;
+            --light: #f4edff;
+        }
+
+        #moduleGrid .module-card:nth-child(3) {
+            --accent: #1689cb;
+            --dark: #114799;
+            --light: #e9f5ff;
+        }
+
+        #moduleGrid .module-card:nth-child(4) {
+            --accent: #0891b2;
+            --dark: #164e63;
+            --light: #ecfeff;
+        }
+
+        #moduleGrid .module-card:nth-child(5) {
+            --accent: #6366f1;
+            --dark: #312e81;
+            --light: #eef2ff;
+        }
+
+        #moduleGrid .module-card:nth-child(6) {
+            --accent: #db9c35;
+            --dark: #92400e;
+            --light: #fffbeb;
+        }
+
+        #moduleGrid .module-card:nth-child(7),
+        #moduleGrid .module-card:nth-child(8) {
+            --accent: #3984bd;
+            --dark: #163d65;
+            --light: #edf6ff;
+        }
+
+        #moduleGrid .module-card:nth-child(9),
+        #moduleGrid .module-card:nth-child(10),
+        #moduleGrid .module-card:nth-child(11) {
+            --accent: #be496c;
+            --dark: #701d3d;
+            --light: #fff0f4;
+        }
+
+        #moduleGrid .module-card:nth-child(12),
+        #moduleGrid .module-card:nth-child(13),
+        #moduleGrid .module-card:nth-child(14) {
+            --accent: #c5a059;
+            --dark: #55421e;
+            --light: #fff8eb;
+        }
+
+        #moduleGrid .bos-icon {
+            position: absolute;
+            top: 27px;
+            left: 25px;
+            width: 76px;
+            height: 76px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .18);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, .35);
+            z-index: 1;
+        }
+
+        #moduleGrid .bos-icon svg {
+            width: 37px;
+            height: 37px;
+            stroke: white;
+        }
+
+        #moduleGrid .module-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border: none;
+            border-radius: 0;
+            z-index: 1;
+        }
+
+        #moduleGrid .module-category {
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            width: fit-content;
+            font-size: 11px;
+            margin-top: 0;
+        }
+
+        #moduleGrid .module-card h3 {
+            color: var(--dark);
+            font-size: 23px;
+            line-height: 1.35;
+        }
+
+        #moduleGrid .module-card p {
+            line-height: 1.7;
+            color: #526174;
+        }
+
+        #moduleGrid .module-status {
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid var(--accent);
+        }
+
+        #moduleGrid .bos-button {
+            background: linear-gradient(120deg, var(--dark), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+
+        #moduleGrid .unavailable {
+            border: 1px dashed #b6c3d3;
+            background: rgba(255, 255, 255, .65);
+        }
+
+        #moduleGrid .completed .module-status {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86cda0;
+        }
+
+        .pd-progress {
+            margin-bottom: 30px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: var(--navy);
+        }
+
+        .progress-heading h3 {
+            margin: 0;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 17px 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+            background: white;
+            color: var(--text);
+        }
+
+        .search-box:focus {
+            outline: 2px solid var(--gold);
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0;
+        }
+
+        .filter {
+            padding: 10px 18px;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--navy);
+            border-radius: 25px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .filter:hover {
+            border-color: var(--gold);
+        }
+
+        .filter.active {
+            background: var(--navy);
+            color: white;
+        }
+
+        .module-category {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: #92702f;
+            margin-top: 20px;
+        }
+
+        .module-card {
+            min-height: 300px;
+        }
+
+        .module-status {
+            align-self: flex-start;
+            border-radius: 20px;
+            background: #edf2f8;
+            color: var(--navy);
+            padding: 5px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .module-card.completed {
+            border-color: #76c69c;
+        }
+
+        .module-card.completed .module-status {
+            background: #e4f7ed;
+            color: #16734a;
+        }
+
+        .unavailable {
+            background: #edf1f5;
+            color: #64748b;
+            padding: 13px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #moduleCount {
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .pd-intro {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .empty-message {
+            grid-column: 1 / -1;
+            padding: 30px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            color: #dfbf7d !important;
+            font-size: 20px !important;
+            font-weight: 600;
+        }
+
+        .pd-hero {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 33, 71, .96),
+                    rgba(0, 33, 71, .78),
+                    rgba(0, 33, 71, .20)
+                ),
+                url("./pd.conference.png") center / cover no-repeat;
+        }
+
+        .pd-hero h1 {
+            max-width: 700px;
+        }
+
+        .pd-motto {
+            color: #dfbf7d;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .module-image {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            border: 1px solid #dce3eb;
+            margin-bottom: 15px;
+        }
+
+        .bos-more-menu {
+            position: relative;
+        }
+
+        .bos-more-menu > summary {
+            padding: 8px 0;
+            cursor: pointer;
+            color: #002147;
+            font: inherit;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .bos-more-menu > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .bos-more-menu > .bos-more-links {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            z-index: 100;
+            width: min(285px, calc(100vw - 32px));
+            padding: 8px;
+            border: 1px solid #c5a059;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 28px #00214726;
+        }
+
+        .bos-more-links > a {
+            display: block;
+            padding: 8px 12px;
+            border-bottom: 0;
+            border-radius: 6px;
+            color: #002147;
+            text-decoration: none;
+        }
+
+        .bos-more-links > a:hover,
+        .bos-more-links > a:focus-visible,
+        .bos-more-links > a[aria-current="page"] {
+            background: #f3ebda;
+        }
+
+        @media (max-width: 720px) {
+            .bos-more-menu > .bos-more-links {
+                position: static;
+            }
+        }
+    </style>
 </head>
 
 <body>
-
-<header class="bos-header">
-
-    <div class="bos-header-inner">
-
-        <a href="./index.html" class="bos-brand">
-
-            <img class="bos-logo"
-                 src="./Baku-oxford-school-Logo.png"
-                 alt="Baku Oxford School logo">
-
-            <div>
-
-                <div class="bos-school-name">
-                    BAKU OXFORD SCHOOL
+    <header class="bos-header">
+        <div class="bos-header-inner">
+            <a href="./index.html" class="bos-brand">
+                <img class="bos-logo"
+                     src="./Baku-oxford-school-Logo.png"
+                     alt="Baku Oxford School logo">
+                <div>
+                    <div class="bos-school-name">BAKU OXFORD SCHOOL</div>
+                    <div class="bos-hub-name">Learning Hub</div>
                 </div>
-
-                <div class="bos-hub-name">
-                    Learning Hub
-                </div>
-
-            </div>
-
-        </a>
-
-        <nav class="bos-nav">
-
-            <a href="./index.html">Home</a>
-
-            <a href="./orientation.html">
-                Staff Orientation
             </a>
 
-            <a class="active" href="./pd.html">
-                PD Modules
-            </a>
+            <nav class="bos-nav" aria-label="Learning Hub">
+                <a href="./index.html">Home</a>
+                <a href="./orientation.html">Staff Orientation</a>
+                <a class="active" aria-current="page" href="./pd.html">PD Modules</a>
+                <a href="./tools.html">Tools</a>
+                <a href="./teaching.html">Teaching &amp; Learning</a>
+                <a href="./work-matters.html">Staff Essentials</a>
 
-            <a href="./teaching.html">
-                Teaching &amp; Learning
-            </a>
-
-            <a href="./work-matters.html">
-                Staff Essentials
-            </a>
-
-        </nav>
-
-    </div>
-
-</header>
-
-<section class="bos-hero pd-hero">
-
-    <div class="bos-hero-inner">
-
-        <div class="pd-motto">
-            Cogito, ergo sum
+                <details class="bos-more-menu">
+                    <summary>More <span aria-hidden="true">▾</span></summary>
+                    <div class="bos-more-links">
+                        <a href="./orientation.html">Staff Orientation</a>
+                        <a href="./history.html">BOS History &amp; Identity</a>
+                        <a href="./teaching.html">Teaching &amp; Learning Foundations</a>
+                        <a href="./meet-the-bos-team.html">Meet the BOS Team</a>
+                        <a href="./programs-and-curriculum.html">Programmes &amp; Curriculum</a>
+                        <a href="./work-matters.html">Work Matters &amp; Policies</a>
+                        <a href="./work-matters.html#checklist">First Week Checklist</a>
+                        <a href="./work-matters.html#housing">Living in Baku</a>
+                        <a href="./committees.html">Committees &amp; Governance</a>
+                    </div>
+                </details>
+            </nav>
         </div>
+    </header>
 
-        <div class="bos-eyebrow">
-            CONTINUOUS PROFESSIONAL LEARNING
-        </div>
-
-        <h1>Professional Development</h1>
-
-        <p class="hero-subtitle">
-            Learn. Reflect. Innovate. Grow.
-        </p>
-
-        <p>
-            Empowering educators through continuous
-            professional learning, reflective practice
-            and educational excellence.
-        </p>
-
-        <a class="bos-button gold" href="#modules">
-            Explore Learning Modules →
-        </a>
-
-    </div>
-
-</section>
-
-<main class="bos-container" id="modules">
-
-    <div class="bos-section-label">
-        YOUR PROFESSIONAL JOURNEY
-    </div>
-
-    <h2 class="bos-section-title">
-        Professional Learning Modules
-    </h2>
-
-    <p class="pd-intro">
-        Explore our growing collection of professional
-        learning opportunities designed to strengthen
-        educational practice and professional expertise.
-    </p>
-
-    <div class="bos-progress pd-progress">
-
-        <div class="progress-heading">
-
-            <h3>My Learning Progress</h3>
-
-            <span id="progressText">
-                0 / 14 completed
-            </span>
-
-        </div>
-
-        <div class="bos-progress-track">
-
-            <div class="bos-progress-fill"
-                 id="progressFill">
-            </div>
-
-        </div>
-
-    </div>
-
-    <input
-        class="search-box"
-        id="search"
-        type="search"
-        placeholder="Search modules by topic or keyword..."
-        oninput="renderModules()">
-
-    <div class="filters">
-
-        <button class="filter active"
-                onclick="setFilter('All',this)">
-            All Modules
-        </button>
-
-        <button class="filter"
-                onclick="setFilter('AI & Digital',this)">
-            AI &amp; Digital
-        </button>
-
-        <button class="filter"
-                onclick="setFilter('Teaching & Learning',this)">
-            Teaching &amp; Learning
-        </button>
-
-        <button class="filter"
-                onclick="setFilter('Safety & Compliance',this)">
-            Safety &amp; Compliance
-        </button>
-
-        <button class="filter"
-                onclick="setFilter('Staff Essentials',this)">
-            Staff Essentials
-        </button>
-
-    </div>
-
-    <p id="moduleCount"></p>
-
-    <div class="bos-grid" id="moduleGrid">
-
-        <article class="bos-card">
-            <h3>Sustainability at BOS</h3>
-            <a class="bos-button" href="./sustainability.html">
-                Start Module →
-            </a>
-        </article>
-
-        <article class="bos-card">
-            <h3>AI Vision &amp; Ethical Framework</h3>
-            <a class="bos-button" href="./ai-ethics.html">
-                Start Module →
-            </a>
-        </article>
-
-        <article class="bos-card">
-            <h3>Google Workspace Studio</h3>
-            <a class="bos-button" href="./google-workspace.html">
-                Start Module →
-            </a>
-        </article>
-
-    </div>
-
-</main>
-
-<footer class="bos-footer">
-
-    <div class="bos-footer-inner">
-
-        <div>
-
-            <strong>Baku Oxford School</strong><br>
-
-            Teaching &amp; Learning Hub
-
-            <p style="font-size:11px">
-                Logo:
-                <a href="https://commons.wikimedia.org/wiki/File:Baku-oxford-school-Logo.png">
-                    Wikimedia Commons
-                </a>
-                · Budrooo ·
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-                    CC BY-SA 4.0
-                </a>
-                · Unmodified
+    <section class="bos-hero pd-hero">
+        <div class="bos-hero-inner">
+            <div class="pd-motto">Cogito, ergo sum</div>
+            <div class="bos-eyebrow">CONTINUOUS PROFESSIONAL LEARNING</div>
+            <h1>Professional Development</h1>
+            <p class="hero-subtitle">Learn. Reflect. Innovate. Grow.</p>
+            <p>
+                Empowering educators through continuous professional learning,
+                reflective practice and educational excellence.
             </p>
-
+            <a class="bos-button gold" href="#modules">Explore Learning Modules →</a>
         </div>
+    </section>
 
-        <div>
-            Professional Learning Platform · Prototype
-        </div>
+    <main class="bos-container" id="modules">
+        <div class="bos-section-label">YOUR PROFESSIONAL JOURNEY</div>
+        <h2 class="bos-section-title">Professional Learning Modules</h2>
 
-    </div>
+        <p class="pd-intro">
+            Explore our growing collection of professional learning opportunities
+            designed to strengthen educational practice and professional expertise.
+        </p>
 
-</footer>
-
-<script>
-
-const modules = [
-
-    {
-        id: "sustainability",
-        title: "Sustainability at BOS",
-        category: "Staff Essentials",
-        description: "Explore sustainable school practices and everyday environmental responsibilities.",
-        file: "sustainability.html",
-        available: true
-    },
-
-    {
-        id: "ai-ethics",
-        title: "AI Vision & Ethical Framework",
-        category: "AI & Digital",
-        description: "Explore responsible AI use, academic integrity, professional accountability and data protection.",
-        file: "ai-ethics.html",
-        available: true
-    },
-
-    {
-        id: "google-workspace",
-        title: "Google Workspace Studio",
-        category: "AI & Digital",
-        description: "Learn how to design no-code AI-powered workflows and improve everyday professional productivity using Gemini.",
-        file: "google-workspace.html",
-        image: "workspace-home.webp",
-        available: true
-    },
-
-    {
-        id: "ai-literacy",
-        title: "AI Literacy for Educators",
-        category: "AI & Digital",
-        description: "Understand artificial intelligence and its educational applications.",
-        available: false
-    },
-
-    {
-        id: "notebooklm",
-        title: "NotebookLM for Educators",
-        category: "AI & Digital",
-        description: "Explore source-based learning, research and professional knowledge management.",
-        file: "notebooklm.html",
-available: true
-    },
-
-    {
-        id: "chalkie",
-        title: "Chalkie for Teachers",
-        category: "AI & Digital",
-        description: "Explore technology-supported lesson preparation and classroom resources.",
-        available: false
-    },
-
-    {
-    id: "objectives",
-    title: "Effective Learning Objectives",
-    category: "Teaching & Learning",
-    description: "Write clear learning objectives, define observable success criteria and plan support and challenge.",
-    file: "objectives.html",
-    available: true
-    },
-
-    {
-        id: "assessment",
-        title: "AI & Assessment Design",
-        category: "Teaching & Learning",
-        description: "Develop authentic assessment approaches in an AI-supported learning environment.",
-        file: "ai-assessment.html",
-available: true
-    },
-
-    {
-        id: "emergency",
-        title: "Emergency Procedures",
-        category: "Safety & Compliance",
-        description: "Develop awareness of school emergency and evacuation procedures.",
-        available: false
-    },
-
-    {
-        id: "safeguarding",
-        title: "Child Protection & Safeguarding",
-        category: "Safety & Compliance",
-        description: "Understand professional responsibilities for student safety and wellbeing.",
-        available: false
-    },
-
-    {
-        id: "campus-safety",
-        title: "Campus Layout, Safety & Security",
-        category: "Safety & Compliance",
-        description: "Understand campus safety and security responsibilities.",
-        available: false
-    },
-
-    {
-        id: "payroll",
-        title: "Payroll & Purchase Requisitions",
-        category: "Staff Essentials",
-        description: "Explore essential administrative and financial procedures.",
-        available: false
-    },
-
-    {
-        id: "employment",
-        title: "Employment & Staff Documentation",
-        category: "Staff Essentials",
-        description: "Explore essential employment-related information.",
-        available: false
-    },
-
-    {
-    id: "staff-systems",
-    title: "Staff Systems & Workflows",
-    category: "Staff Essentials",
-    description: "Practise staff requests, complete two knowledge checks and use a quick reference guide.",
-    file: "staff-workflows.html",
-    available: true
-}
-
-];
-
-const icons = {
-
-    "Staff Essentials": `
-        <rect x="4" y="3" width="16" height="18" rx="2"/>
-        <path d="M8 7h8M8 11h8M8 15h5"/>
-    `,
-
-    "AI & Digital": `
-        <rect x="4" y="4" width="16" height="12" rx="2"/>
-        <path d="M2 20h20M9 16l-1 4M15 16l1 4"/>
-    `,
-
-    "Teaching & Learning": `
-        <path d="M2 9l10-5 10 5-10 5z"/>
-        <path d="M6 11v6c4 3 8 3 12 0v-6"/>
-    `,
-
-    "Safety & Compliance": `
-        <path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/>
-        <path d="M8 12l3 3 5-6"/>
-    `
-
-};
-
-let activeFilter = "All";
-
-let progress = {};
-
-function loadProgress() {
-
-    try {
-
-        progress = JSON.parse(
-            localStorage.getItem("bosPDProgress")
-        ) || {};
-
-    } catch {
-
-        progress = {};
-
-    }
-
-}
-
-function setFilter(category, button) {
-
-    activeFilter = category;
-
-    document.querySelectorAll(".filter")
-        .forEach(item => {
-
-            item.classList.remove("active");
-
-        });
-
-    button.classList.add("active");
-
-    renderModules();
-
-}
-
-function renderModules() {
-
-    loadProgress();
-
-    const search = document
-        .getElementById("search")
-        .value
-        .toLowerCase()
-        .trim();
-
-    const filtered = modules.filter(module =>
-
-        (activeFilter === "All" ||
-         module.category === activeFilter)
-
-        &&
-
-        (module.title + " " + module.description)
-            .toLowerCase()
-            .includes(search)
-
-    );
-
-    document.getElementById("moduleCount")
-        .textContent =
-
-            filtered.length + " of " +
-            modules.length + " modules";
-
-    const grid =
-        document.getElementById("moduleGrid");
-
-    if (filtered.length === 0) {
-
-        grid.innerHTML = `
-
-            <div class="empty-message">
-
-                No modules match your search.
-
+        <div class="bos-progress pd-progress">
+            <div class="progress-heading">
+                <h3>My Learning Progress</h3>
+                <span id="progressText">0 / 14 completed</span>
             </div>
+            <div class="bos-progress-track">
+                <div class="bos-progress-fill" id="progressFill"></div>
+            </div>
+        </div>
 
-        `;
+        <input class="search-box"
+               id="search"
+               type="search"
+               aria-label="Search learning modules"
+               placeholder="Search modules by topic or keyword..."
+               oninput="renderModules()">
 
-    } else {
+        <div class="filters">
+            <button class="filter active" onclick="setFilter('All', this)">
+                All Modules
+            </button>
+            <button class="filter" onclick="setFilter('AI &amp; Digital', this)">
+                AI &amp; Digital
+            </button>
+            <button class="filter" onclick="setFilter('Teaching &amp; Learning', this)">
+                Teaching &amp; Learning
+            </button>
+            <button class="filter" onclick="setFilter('Safety &amp; Compliance', this)">
+                Safety &amp; Compliance
+            </button>
+            <button class="filter" onclick="setFilter('Staff Essentials', this)">
+                Staff Essentials
+            </button>
+        </div>
 
-        grid.innerHTML = filtered.map(module => {
+        <p id="moduleCount"></p>
 
-            const status =
-
-                progress[module.id] === "Completed"
-
-                ? "Completed"
-
-                : progress[module.id] === "In progress"
-
-                ? "In progress"
-
-                : "Not started";
-
-            return `
-
-            <article class="bos-card module-card
-                ${status === "Completed"
-                    ? "completed"
-                    : ""}">
-
-                ${module.image
-                    ? `
-                    <img class="module-image"
-                         src="./${module.image}"
-                         alt="${module.title}"
-                         loading="lazy"
-                         onerror="this.hidden=true">
-                    `
-                    : `
-                    <div class="bos-icon">
-
-                        <svg viewBox="0 0 24 24"
-                             aria-hidden="true">
-
-                            ${icons[module.category] || ""}
-
-                        </svg>
-
-                    </div>
-                    `
-                }
-
-                <div class="module-category">
-
-                    ${module.category}
-
-                </div>
-
-                <h3>${module.title}</h3>
-
-                <p>${module.description}</p>
-
-                <div class="module-status">
-
-                    ${module.available
-                        ? status
-                        : "Coming Soon"}
-
-                </div>
-
-                ${module.available
-
-                    ? `
-
-                    <a class="bos-button"
-                       href="./${module.file}">
-
-                        ${status === "Completed"
-
-                            ? "Review Module"
-
-                            : status === "In progress"
-
-                            ? "Continue Module"
-
-                            : "Start Module"} →
-
-                    </a>
-
-                    `
-
-                    : `
-
-                    <div class="unavailable">
-
-                        Coming Soon
-
-                    </div>
-
-                    `
-
-                }
-
+        <div class="bos-grid" id="moduleGrid">
+            <article class="bos-card">
+                <h3>Sustainability at BOS</h3>
+                <a class="bos-button" href="./sustainability.html">Start Module →</a>
             </article>
 
-            `;
+            <article class="bos-card">
+                <h3>AI Vision &amp; Ethical Framework</h3>
+                <a class="bos-button" href="./ai-ethics.html">Start Module →</a>
+            </article>
 
-        }).join("");
+            <article class="bos-card">
+                <h3>Google Workspace Studio</h3>
+                <a class="bos-button" href="./google-workspace.html">Start Module →</a>
+            </article>
+        </div>
+    </main>
 
-    }
+    <footer class="bos-footer">
+        <div class="bos-footer-inner">
+            <div>
+                <strong>Baku Oxford School</strong><br>
+                Teaching &amp; Learning Hub
+                <p style="font-size:11px">
+                    Logo:
+                    <a href="https://commons.wikimedia.org/wiki/File:Baku-oxford-school-Logo.png">
+                        Wikimedia Commons
+                    </a>
+                    · Budrooo ·
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                    · Unmodified
+                </p>
+            </div>
+            <div>Professional Learning Platform · Prototype</div>
+        </div>
+    </footer>
 
-    const completed = modules.filter(module =>
+    <script>
+        const moreMenu = document.querySelector(".bos-more-menu");
+        const moreSummary = moreMenu.querySelector("summary");
 
-        module.available &&
-        progress[module.id] === "Completed"
+        document.addEventListener("click", event => {
+            if (!moreMenu.contains(event.target)) moreMenu.open = false;
+        });
 
-    ).length;
+        moreMenu.addEventListener("keydown", event => {
+            if (event.key === "Escape" && moreMenu.open) {
+                moreMenu.open = false;
+                moreSummary.focus();
+            }
+        });
 
-    document.getElementById("progressText")
-        .textContent =
+        const modules = [
+            {
+                id: "sustainability",
+                title: "Sustainability at BOS",
+                category: "Staff Essentials",
+                description: "Explore sustainable school practices and everyday environmental responsibilities.",
+                file: "sustainability.html",
+                available: true
+            },
+            {
+                id: "ai-ethics",
+                title: "AI Vision & Ethical Framework",
+                category: "AI & Digital",
+                description: "Explore responsible AI use, academic integrity, professional accountability and data protection.",
+                file: "ai-ethics.html",
+                available: true
+            },
+            {
+                id: "google-workspace",
+                title: "Google Workspace Studio",
+                category: "AI & Digital",
+                description: "Learn how to design no-code AI-powered workflows and improve everyday professional productivity using Gemini.",
+                file: "google-workspace.html",
+                image: "workspace-home.webp",
+                available: true
+            },
+            {
+                id: "ai-literacy",
+                title: "AI Literacy for Educators",
+                category: "AI & Digital",
+                description: "Understand artificial intelligence and its educational applications.",
+                available: false
+            },
+            {
+                id: "notebooklm",
+                title: "NotebookLM for Educators",
+                category: "AI & Digital",
+                description: "Explore source-based learning, research and professional knowledge management.",
+                file: "notebooklm.html",
+                available: true
+            },
+            {
+                id: "chalkie",
+                title: "Chalkie for Teachers",
+                category: "AI & Digital",
+                description: "Explore technology-supported lesson preparation and classroom resources.",
+                available: false
+            },
+            {
+                id: "objectives",
+                title: "Effective Learning Objectives",
+                category: "Teaching & Learning",
+                description: "Write clear learning objectives, define observable success criteria and plan support and challenge.",
+                file: "objectives.html",
+                available: true
+            },
+            {
+                id: "assessment",
+                title: "AI & Assessment Design",
+                category: "Teaching & Learning",
+                description: "Develop authentic assessment approaches in an AI-supported learning environment.",
+                file: "ai-assessment.html",
+                available: true
+            },
+            {
+                id: "emergency",
+                title: "Emergency Procedures",
+                category: "Safety & Compliance",
+                description: "Develop awareness of school emergency and evacuation procedures.",
+                available: false
+            },
+            {
+                id: "safeguarding",
+                title: "Child Protection & Safeguarding",
+                category: "Safety & Compliance",
+                description: "Understand professional responsibilities for student safety and wellbeing.",
+                available: false
+            },
+            {
+                id: "campus-safety",
+                title: "Campus Layout, Safety & Security",
+                category: "Safety & Compliance",
+                description: "Understand campus safety and security responsibilities.",
+                available: false
+            },
+            {
+                id: "payroll",
+                title: "Payroll & Purchase Requisitions",
+                category: "Staff Essentials",
+                description: "Explore essential administrative and financial procedures.",
+                available: false
+            },
+            {
+                id: "employment",
+                title: "Employment & Staff Documentation",
+                category: "Staff Essentials",
+                description: "Explore essential employment-related information.",
+                available: false
+            },
+            {
+                id: "staff-systems",
+                title: "Staff Systems & Workflows",
+                category: "Staff Essentials",
+                description: "Practise staff requests, complete two knowledge checks and use a quick reference guide.",
+                file: "staff-workflows.html",
+                available: true
+            }
+        ];
 
-            completed + " / " +
-            modules.length + " completed";
+        const icons = {
+            "Staff Essentials": `
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <path d="M8 7h8M8 11h8M8 15h5"/>
+            `,
+            "AI & Digital": `
+                <rect x="4" y="4" width="16" height="12" rx="2"/>
+                <path d="M2 20h20M9 16l-1 4M15 16l1 4"/>
+            `,
+            "Teaching & Learning": `
+                <path d="M2 9l10-5 10 5-10 5z"/>
+                <path d="M6 11v6c4 3 8 3 12 0v-6"/>
+            `,
+            "Safety & Compliance": `
+                <path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/>
+                <path d="M8 12l3 3 5-6"/>
+            `
+        };
 
-    document.getElementById("progressFill")
-        .style.width =
+        let activeFilter = "All";
+        let progress = {};
 
-            (completed / modules.length * 100) + "%";
+        function loadProgress() {
+            try {
+                progress = JSON.parse(localStorage.getItem("bosPDProgress")) || {};
+            } catch {
+                progress = {};
+            }
+        }
 
-}
+        function setFilter(category, button) {
+            activeFilter = category;
 
-renderModules();
+            document.querySelectorAll(".filter").forEach(item => {
+                item.classList.remove("active");
+            });
 
-window.addEventListener("pageshow", renderModules);
+            button.classList.add("active");
+            renderModules();
+        }
 
-</script>
+        function renderModules() {
+            loadProgress();
 
+            const search = document.getElementById("search").value.toLowerCase().trim();
+            const filtered = modules.filter(module =>
+                (activeFilter === "All" || module.category === activeFilter) &&
+                (module.title + " " + module.description).toLowerCase().includes(search)
+            );
+
+            document.getElementById("moduleCount").textContent =
+                filtered.length + " of " + modules.length + " modules";
+
+            const grid = document.getElementById("moduleGrid");
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-message">No modules match your search.</div>';
+            } else {
+                grid.innerHTML = filtered.map(module => {
+                    let status = "Not started";
+                    let action = "Start Module";
+
+                    if (progress[module.id] === "Completed") {
+                        status = "Completed";
+                        action = "Review Module";
+                    } else if (progress[module.id] === "In progress") {
+                        status = "In progress";
+                        action = "Continue Module";
+                    }
+
+                    const cover = module.image
+                        ? `<img class="module-image" src="./${module.image}"
+                                alt="${module.title}" loading="lazy" onerror="this.hidden=true">`
+                        : `<div class="bos-icon">
+                               <svg viewBox="0 0 24 24" aria-hidden="true">
+                                   ${icons[module.category] || ""}
+                               </svg>
+                           </div>`;
+
+                    const actionMarkup = module.available
+                        ? `<a class="bos-button" href="./${module.file}">${action} →</a>`
+                        : '<div class="unavailable">Coming Soon</div>';
+
+                    return `
+                        <article class="bos-card module-card ${status === "Completed" ? "completed" : ""}">
+                            ${cover}
+                            <div class="module-category">${module.category}</div>
+                            <h3>${module.title}</h3>
+                            <p>${module.description}</p>
+                            <div class="module-status">${module.available ? status : "Coming Soon"}</div>
+                            ${actionMarkup}
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            const completed = modules.filter(module =>
+                module.available && progress[module.id] === "Completed"
+            ).length;
+
+            document.getElementById("progressText").textContent =
+                completed + " / " + modules.length + " completed";
+
+            document.getElementById("progressFill").style.width =
+                (completed / modules.length * 100) + "%";
+        }
+
+        renderModules();
+        window.addEventListener("pageshow", renderModules);
+    </script>
 </body>
 </html>
