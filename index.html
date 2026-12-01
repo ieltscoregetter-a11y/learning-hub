@@ -194,6 +194,49 @@
             outline: 3px solid #ffe1a6;
             outline-offset: 4px;
         }
+
+        .bos-more-menu { position: relative; }
+
+        .bos-more-menu > summary {
+            padding: 8px 0;
+            cursor: pointer;
+            color: #002147;
+            font: inherit;
+            font-weight: 700;
+            list-style: none;
+        }
+
+        .bos-more-menu > summary::-webkit-details-marker { display: none; }
+
+        .bos-more-menu > .bos-more-links {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            z-index: 100;
+            width: min(285px, calc(100vw - 32px));
+            padding: 8px;
+            border: 1px solid #c5a059;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 12px 28px #00214726;
+        }
+
+        .bos-more-links > a {
+            display: block;
+            padding: 8px 12px;
+            border-bottom: 0;
+            border-radius: 6px;
+            color: #002147;
+            text-decoration: none;
+        }
+
+        .bos-more-links > a:hover,
+        .bos-more-links > a:focus-visible,
+        .bos-more-links > a[aria-current="page"] { background: #f3ebda; }
+
+        @media (max-width: 720px) {
+            .bos-more-menu > .bos-more-links { position: static; }
+        }
     </style>
 </head>
 
@@ -210,13 +253,25 @@
                 </div>
             </a>
 
-            <nav class="bos-nav">
-                <a class="active" href="./index.html">Home</a>
-                <a href="./orientation.html">Staff Orientation</a>
+            <nav class="bos-nav" aria-label="Learning Hub">
+                <a class="active" aria-current="page" href="./index.html">Home</a>
                 <a href="./pd.html">PD Modules</a>
                 <a href="./tools.html">Tools</a>
-                <a href="./teaching.html">Teaching &amp; Learning</a>
-                <a href="./work-matters.html">Staff Essentials</a>
+
+                <details class="bos-more-menu">
+                    <summary>More <span aria-hidden="true">▾</span></summary>
+                    <div class="bos-more-links">
+                        <a href="./orientation.html">Staff Orientation</a>
+                        <a href="./history.html">BOS History &amp; Identity</a>
+                        <a href="./teaching.html">Teaching &amp; Learning Foundations</a>
+                        <a href="./meet-the-bos-team.html">Meet the BOS Team</a>
+                        <a href="./programs-and-curriculum.html">Programmes &amp; Curriculum</a>
+                        <a href="./work-matters.html">Work Matters &amp; Policies</a>
+                        <a href="./work-matters.html#checklist">First Week Checklist</a>
+                        <a href="./work-matters.html#housing">Living in Baku</a>
+                        <a href="./committees.html">Committees &amp; Governance</a>
+                    </div>
+                </details>
             </nav>
         </div>
     </header>
@@ -427,6 +482,20 @@
     </footer>
 
     <script>
+        const moreMenu = document.querySelector(".bos-more-menu");
+        const moreSummary = moreMenu.querySelector("summary");
+
+        document.addEventListener("click", event => {
+            if (!moreMenu.contains(event.target)) moreMenu.open = false;
+        });
+
+        moreMenu.addEventListener("keydown", event => {
+            if (event.key === "Escape" && moreMenu.open) {
+                moreMenu.open = false;
+                moreSummary.focus();
+            }
+        });
+
         const moduleIds = [
             "sustainability",
             "ai-literacy",
