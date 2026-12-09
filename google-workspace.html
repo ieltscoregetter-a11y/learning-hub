@@ -1720,6 +1720,170 @@ $("print").onclick = () => {
 render();
 
 </script>
+<style>
+    .workspace-practice {
+        margin: 24px 0;
+        padding: 18px 22px;
+        border: 1px solid #dce3eb;
+        border-left: 4px solid #c5a059;
+        border-radius: 10px;
+        background: #f7f9fc;
+    }
 
+    .workspace-practice h3 { margin-top: 0; }
+    .workspace-reference { margin: 18px 0; }
+    .workspace-reference a { font-weight: 700; }
+
+    @media print {
+        .completion[hidden] { display: none !important; }
+    }
+</style>
+
+<script>
+(() => {
+    chapters[0].h = chapters[0].h.replace(
+        "./workspace-home.webp",
+        "./workspace_studio_screenshot.webp"
+    );
+
+    chapters[1].h = chapters[1].h.replace(
+        "./workspace-flow.png",
+        "./workspace-flow.png.png"
+    );
+
+    function addPractice(index, title, content) {
+        chapters[index].h += `
+            <section class="workspace-practice">
+                <h3>${title}</h3>
+                ${content}
+            </section>`;
+    }
+
+    addPractice(1, "Trace a variable through a Flow", `
+        <p>A sample email arrives with the subject “Department meeting moved”.
+        The email is the event that starts the Flow. Its subject line is a
+        variable. Writing a one-line reminder is a step.</p>
+        <p><strong>Try it:</strong> Predict what the reminder should say. Change
+        the sample subject and check which part of the output changes.</p>
+    `);
+
+    addPractice(2, "Build and inspect your first draft", `
+        <ol>
+            <li>Open Workspace Studio with an eligible account. Choose a template,
+            start from scratch or describe your routine to Gemini.</li>
+            <li>Identify the starter and check every step. Make sure each step
+            receives the variable it needs from the correct source.</li>
+            <li>Choose a test-only input and a private destination. Before a
+            test run, check for steps that send messages or change shared files.</li>
+            <li>Run the test, compare the result with your expected output and
+            review the run history before deciding whether to turn it on.</li>
+        </ol>
+        <p><a href="https://support.google.com/a/users/answer/16430397">
+        Google’s step-by-step guide to creating a Flow</a></p>
+    `);
+
+    addPractice(3, "Practice build — Daily briefing", `
+        <ol>
+            <li><strong>Starter:</strong> Choose a weekday schedule in a test Flow.</li>
+            <li><strong>Input:</strong> Use three fictional notices. Give one a
+            deadline, one a meeting time and one no date.</li>
+            <li><strong>Output:</strong> Organise the notices under “Today”,
+            “Coming up” and “Date to confirm”. Keep the result in a private draft.</li>
+        </ol>
+        <p><strong>Pass check:</strong> The briefing preserves the original dates
+        and flags the missing date for review.</p>
+    `);
+
+    addPractice(4, "Practice build — Meeting prep brief", `
+        <p>Schedule a fictional department meeting. Use its title, start time
+        and a short sample agenda as inputs. If your account offers a
+        meeting-based starter, set it to two hours before the test meeting.
+        You can also practise with a manual starter and sample inputs.</p>
+        <p><strong>Pass check:</strong> The brief includes the correct meeting time,
+        two agenda points and one question for discussion.</p>
+    `);
+
+    addPractice(6, "Practice build — Meeting action review", `
+        <p>Give the Flow fictional notes with three actions. Include one action
+        with a missing owner and one with a missing deadline. Ask for an action
+        table with columns for task, owner, due date and review status.</p>
+        <p><strong>Pass check:</strong> Missing details are marked “To confirm”.
+        A staff member reviews the table before it is shared.</p>
+    `);
+
+    addPractice(7, "Practice build — Permission form tracking", `
+        <p>Use three fictional submissions in a private test folder. Give them
+        the practice IDs DEMO-01, DEMO-02 and DEMO-01 again. Record the ID,
+        receipt date and review status in a sample spreadsheet.</p>
+        <p><strong>Pass check:</strong> The repeated ID is flagged for review.
+        Use dummy attachments and invented IDs throughout the exercise.</p>
+    `);
+
+    addPractice(8, "Practice build — Parent message translator", `
+        <p>Use a fictional school announcement. If Skills are available in your
+        account, create a reusable instruction that translates the sample into
+        Azerbaijani or English and flags any uncertain wording. Invoke it on
+        demand from the Gemini side panel where supported.</p>
+        <p><strong>Pass check:</strong> The translation preserves dates, times
+        and instructions. A staff member checks the draft before sending it.</p>
+        <p><strong>Flow or Skill?</strong> Choose a Flow for a routine started by
+        an event or schedule. Choose a Skill for reusable instructions you
+        want to call when you need them.</p>
+        <p><a href="https://support.google.com/workspace-studio/answer/16447677">
+        Google’s guide to the Workspace Studio interface</a></p>
+    `);
+
+    addPractice(10, "Before you turn on a Flow", `
+        <ul>
+            <li>Check the starter, filters, input files and output destination.</li>
+            <li>Use dummy inputs and a private test destination for the first run.</li>
+            <li>Review the output and run history. Try a missing or duplicate input.</li>
+            <li>Keep messages to parents and staff as drafts for review.</li>
+            <li>Turn off a Flow that produces an unexpected result and inspect
+            the affected steps before running it again.</li>
+        </ul>
+        <p><a href="https://support.google.com/workspace-studio/answer/16663517">
+        Google’s guidance on Test run</a></p>
+    `);
+
+    const quickReference = [
+        "BOS | Google Workspace Studio Quick Reference",
+        "",
+        "Starter: The event, schedule or manual action that starts a Flow.",
+        "Step: An action the Flow performs after it starts.",
+        "Variable: Information passed from the starter or a previous step.",
+        "Template: A ready-made starting point you can adapt.",
+        "Skill: Reusable instructions you can call on demand, where available.",
+        "",
+        "Before turning on a Flow:",
+        "1. Check the starter, filters and permissions.",
+        "2. Use fictional data and a private test destination.",
+        "3. Inspect the test output and run history.",
+        "4. Keep external communications as drafts for human review.",
+        "",
+        "My first Flow",
+        "Routine:",
+        "Starter:",
+        "Input and variables:",
+        "Steps:",
+        "Expected output:",
+        "How I will test and review it:"
+    ].join("\n");
+
+    const downloadUrl = "data:text/plain;charset=utf-8," +
+        encodeURIComponent(quickReference);
+
+    chapters[11].h += `
+        <p class="workspace-reference">
+            <a href="${downloadUrl}" download="BOS-Workspace-Studio-Quick-Reference.txt">
+                Download Quick Reference and My First Flow Plan (.txt)
+            </a>
+        </p>
+        <p>To finish the module, write your reflection and tick the confirmation box.</p>`;
+
+    document.querySelector("#complete strong").textContent = "Aygun Mammadova";
+    render();
+})();
+</script>
 </body>
 </html>
