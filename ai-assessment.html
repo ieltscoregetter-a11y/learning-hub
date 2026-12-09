@@ -1695,6 +1695,220 @@ $("printCertificate").onclick = () => {
 render();
 
 </script>
+<script>
+(() => {
+    const levels = [
+        ["No AI", "#e5f3ff", "#21608c",
+            "Students demonstrate the assessed skill independently under conditions that exclude AI."],
+        ["AI Planning", "#e8f6ed", "#24704c",
+            "AI may help students explore a topic, organise ideas or develop an outline. State where its use ends."],
+        ["AI Collaboration", "#eeeaff", "#6546a1",
+            "AI may assist with specified parts of the task. Students show how they evaluated and revised its output."],
+        ["Full AI", "#fff3cf", "#8b5d0b",
+            "AI use is built into the task. Assess students’ subject knowledge and judgement in directing and checking it."],
+        ["AI Exploration", "#fae8f3", "#953e73",
+            "Students investigate what AI can do in the discipline, test an approach and evaluate the results."]
+    ];
 
+    const levelCards = levels.map(([title, background, border, description], index) => `
+        <div class="level" style="background:${background};border-color:${border}">
+            <strong>Level ${index + 1} — ${title}</strong><br>
+            ${description}
+        </div>
+    `).join("");
+
+    chapters[0].content = chapters[0].content.replace(
+        /<h3>Five Illustrative Levels of AI Assistance<\/h3>[\s\S]*?(?=<div class="warning">)/,
+        `<h3>The AI Assessment Scale (AIAS)</h3>
+        <p>Choose a level that fits the learning objective. On the assignment brief,
+        state exactly where AI is permitted and what evidence students must submit.</p>
+        ${levelCards}
+        <p>Classroom examples and summaries for this module.
+        <a href="https://aiassessmentscale.com/">AI Assessment Scale</a> |
+        <a href="https://doi.org/10.53761/q3azde36">Perkins, Furze, Roe &amp; MacVaugh (2024)</a></p>
+
+        <h3>Optional Task-Sheet Labels</h3>
+        <p>Use a colour and a written instruction together. These sample labels can
+        accompany a task’s AIAS level.</p>
+        <div class="level" style="background:#fff0ef;border-color:#a93738">
+            <strong>Red — Independent work</strong><br>
+            Complete this task without AI. Show your reasoning in your own work.
+        </div>
+        <div class="level" style="background:#fff4d7;border-color:#926109">
+            <strong>Amber — Limited use</strong><br>
+            Use AI to generate possible research questions only. Record the tool and
+            explain how you developed the final question.
+        </div>
+        <div class="level" style="background:#e8f6ed;border-color:#24704c">
+            <strong>Green — AI use expected</strong><br>
+            Compare two AI-generated explanations. Verify their claims and explain
+            which parts you revised or rejected.
+        </div>`
+    );
+
+    chapters[1].content = chapters[1].content.replace(
+        "<h3>Cambridge IGCSE — Classroom Example</h3>",
+        `<h3>Three More Ways to Make Thinking Visible</h3>
+        <ol>
+            <li><strong>Decision log.</strong> Have students explain two choices they
+            made during the work and show the evidence behind each choice.</li>
+            <li><strong>New case.</strong> After the submission, give students a short
+            unfamiliar example and ask them to apply the same method.</li>
+            <li><strong>Error correction.</strong> Give students a plausible incorrect
+            answer. Ask them to locate the error and justify their correction.</li>
+        </ol>
+        <h3>Cambridge IGCSE — Classroom Example</h3>`
+    );
+
+    chapters[2].content += `
+        <h3>Worked Example — A Level Economics</h3>
+        <p>After teaching market failure, give students a source pack and two
+        AI-generated policy proposals. Ask them to annotate unsupported claims,
+        correct one economic assumption and defend their preferred policy with a
+        diagram and evidence from the pack.</p>
+        <p><strong>Collect:</strong> the annotated proposals, the student’s diagram
+        and a written explanation of one decision they made independently.</p>`;
+
+    chapters[3].content = chapters[3].content.replace(
+        /<h3>Illustrative Classroom Rubric<\/h3>[\s\S]*?(?=<div class="warning">)/,
+        `<h3>Viva Rubric — Classroom Use</h3>
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                    <th scope="col">Criterion</th>
+                    <th scope="col">1 · Emerging</th>
+                    <th scope="col">2 · Developing</th>
+                    <th scope="col">3 · Secure</th>
+                </tr></thead>
+                <tbody>
+                    <tr><th scope="row">Understanding</th>
+                        <td>Names a concept with little explanation.</td>
+                        <td>Explains the concept but omits a relevant connection.</td>
+                        <td>Explains the concept and applies it accurately to the task.</td></tr>
+                    <tr><th scope="row">Reasoning</th>
+                        <td>States a choice with little support.</td>
+                        <td>Gives a reason and identifies some relevant evidence.</td>
+                        <td>Justifies a choice with evidence and considers an alternative.</td></tr>
+                    <tr><th scope="row">Reflection</th>
+                        <td>Describes what was done in general terms.</td>
+                        <td>Identifies a revision or limitation.</td>
+                        <td>Explains why a revision mattered and identifies a next step.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Share the criteria before the task. Give students a brief practice
+        question and use the same core prompts across the class.</p>`
+    );
+
+    chapters[4].content += `
+        <h3>Student AI-Use Declaration Template</h3>
+        <div class="note">
+            <p><strong>Tool and purpose:</strong> I used [tool] on [date] to [purpose].</p>
+            <p><strong>My decisions:</strong> I kept [suggestion] because [reason].
+            I revised or rejected [suggestion] because [reason].</p>
+            <p><strong>Verification:</strong> I checked [claim or reference] against
+            [source or evidence].</p>
+            <p><strong>My contribution:</strong> I independently produced or decided
+            [specific contribution].</p>
+        </div>
+        <p>Include the prompt or relevant output when the task instructions ask for it.
+        Use the citation format specified for the assignment.</p>`;
+
+    const extraFields = [
+        ["learningTarget", "Learning objective and success criteria"],
+        ["aiasLabel", "AIAS level and student-facing instructions"],
+        ["checkpoints", "Checkpoints and evidence to collect"],
+        ["verification", "Verification, reflection and accessibility arrangements"]
+    ];
+
+    const extraInputs = extraFields.map(([id, label]) => `
+        <label for="${id}"><strong>${label}</strong></label>
+        <textarea id="${id}" rows="2"></textarea>
+    `).join("");
+
+    chapters[5].content = chapters[5].content
+        .replace(
+            "Answer all three questions correctly to continue.",
+            "To open Chapter 7, answer all three questions correctly and complete the four required fields in the action plan. The additional details are optional."
+        )
+        .replace("My Assessment Action Plan", "My Assessment Redesign Planner")
+        .replace('id="subject"', 'id="subject" required')
+        .replace('id="assessment"', 'id="assessment" required')
+        .replace('id="redesign"', 'id="redesign" required')
+        .replace('id="rules"', 'id="rules" required')
+        .replace(
+            "<div class=\"note\">\n    Your responses are saved locally in this browser.",
+            `<h3>Optional Planning Details</h3>
+            ${extraInputs}
+            <button class="action" id="downloadAssessmentPlan" type="button">
+                Download My Plan (.txt)
+            </button>
+            <div class="note">
+            Your responses are saved locally in this browser.`
+        );
+
+    const planFields = [
+        ["subject", "Subject and year group"],
+        ["assessment", "Current assessment task"],
+        ["redesign", "Proposed redesign"],
+        ["rules", "AI expectations and evidence of learning"],
+        ...extraFields
+    ];
+
+    const renderChapter = render;
+    render = function () {
+        renderChapter();
+
+        if (current !== 5) return;
+
+        for (const [id] of extraFields) {
+            const field = $(id);
+            field.value = state.plan[id] || "";
+            field.addEventListener("input", () => {
+                state.plan[id] = field.value;
+                save();
+            });
+        }
+
+        $("downloadAssessmentPlan").addEventListener("click", () => {
+            const lines = planFields.map(([id, label]) =>
+                label + "\n" + (state.plan[id] || "").trim()
+            );
+            const file = new Blob(
+                ["BOS | Assessment Redesign Planner\n\n" + lines.join("\n\n")],
+                { type: "text/plain;charset=utf-8" }
+            );
+            const url = URL.createObjectURL(file);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "BOS-Assessment-Redesign-Plan.txt";
+            document.body.append(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+    };
+
+    chapters[6].content = chapters[6].content.replace(
+        "<h3>Final Professional Reflection</h3>",
+        `<h3>Before You Issue the Assessment</h3>
+        <ol>
+            <li>State the learning objective and permitted AI use in the task brief.</li>
+            <li>Include a checkpoint that shows how students make decisions.</li>
+            <li>Point students to the declaration template when AI use is permitted.</li>
+            <li>Review the viva prompts and arrange any accessibility support.</li>
+        </ol>
+        <p>Return to Chapter 6 to download your completed plan.</p>
+        <h3>Final Professional Reflection</h3>
+        <p>Write your reflection and tick the confirmation box to finish and open
+        the certificate section.</p>`
+    );
+
+    const signatory = $("certificate").querySelector("strong");
+    signatory.textContent = "Aygun Mammadova";
+
+    render();
+})();
+</script>
 </body>
 </html>
